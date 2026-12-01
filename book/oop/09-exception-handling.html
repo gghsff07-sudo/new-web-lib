@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 05 · try/catch/finally, checked vs unchecked, throw vs throws, custom exceptions">
+<meta name="color-scheme" content="light dark">
+<title>Exception handling · ICT2122 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link current" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2122</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link current" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2122</a><span>/</span>
+        <span>Chapter 9</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">9</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~7 min read</span>
+      </div>
+      <h1 class="chapter-title">Exception handling</h1>
+      <p class="chapter-subtitle">Lesson 05 · try/catch/finally, checked vs unchecked, throw vs throws, custom exceptions</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="oop" data-chapter="09-exception-handling" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="what-is-an-exception">What is an exception?</h3>
+<p class="prose-book">A program can fail for many reasons: some are <b>coding mistakes</b> (which the programmer or the language can handle), others are <b>completely beyond your control</b> (which must be dealt with but not handled). Early languages handled failure rudely: abruptly terminating and printing a <b>dump</b> of the computer’s memory in hexadecimal. Java instead creates special <b>exception objects</b> when an error occurs. As the lecture puts it, an exception is Java’s way of saying: <i>“I give up. I don’t know what to do right now. You deal with it.”</i> When you write a method, you can either <b>deal with the exception</b> or <b>make it the calling code’s problem</b>.</p>
+<p class="prose-book">Formally, an <b>exception</b> (short for “exceptional event”) is an event that <b>occurs during the execution of a program</b> and <b>disrupts the normal flow</b> of the program’s instructions. When it occurs, processing gets terminated and a system-generated error message appears; the good thing is that exceptions <b>can be handled</b>. Common reasons: opening a non-existing file, network connection problems, operands out of prescribed ranges, a missing class file, or invalid user input.</p>
+<h3 class="h-section" id="types-of-exceptions">Types of exceptions</h3>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Formula reference cards"><div class="fgrid">
+    <div class="fcard"><div class="f-t">Checked exceptions</div><div class="f-b">Can be <b>predicted by the programmer</b>. The compiler checks at <b>compile time</b> whether they are handled (catch-or-throw). Example: <code class="inl">FileNotFoundException</code> when opening a file.</div></div>
+    <div class="fcard"><div class="f-t">Unchecked exceptions</div><div class="f-b">Also called <b>runtime exceptions</b>; include programming bugs (logic errors, improper API use). The compiler does <b>not</b> check them. Example: <code class="inl">ArithmeticException</code>: division by zero.</div></div>
+    <div class="fcard"><div class="f-t">Errors</div><div class="f-b">Not exceptions at all. Problems <b>beyond the control</b> of programmer or user (memory, hardware, JVM errors). Typically <b>ignored</b> in code because you can rarely do anything about them.</div></div>
+  </div></div></div></figure>
+<p class="prose-book">Exception handling is the mechanism that handles <b>runtime errors</b> (ClassNotFound, IO, SQL, Remote…) and ensures the program’s flow <b>doesn’t break</b> when an exception occurs.</p>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Java exception hierarchy"><svg class="fig lg" viewBox="0.0 0.0 640.0 320.0" role="img" aria-label="Java exception hierarchy">
+    <rect x="245" y="15" width="150" height="38" rx="9" class="boxp"></rect>
+    <text x="320" y="39" text-anchor="middle" class="lbl">Throwable</text>
+    <rect x="90" y="95" width="170" height="38" rx="9" class="box"></rect>
+    <text x="175" y="119" text-anchor="middle" class="lbl">Exception</text>
+    <rect x="390" y="95" width="170" height="38" rx="9" class="box"></rect>
+    <text x="475" y="119" text-anchor="middle" class="lbl">Error</text>
+    <path d="M275 53 L190 95" class="ln"></path><polygon points="190,95 200,90 197,101" fill="var(--axis)"></polygon>
+    <path d="M365 53 L450 95" class="ln"></path><polygon points="450,95 440,90 443,101" fill="var(--axis)"></polygon>
+    <rect x="20" y="180" width="150" height="38" rx="9" class="boxa"></rect>
+    <text x="95" y="198" text-anchor="middle">RuntimeException</text>
+    <text x="95" y="212" text-anchor="middle" font-size="10">(unchecked)</text>
+    <rect x="195" y="180" width="150" height="38" rx="9" class="box"></rect>
+    <text x="270" y="198" text-anchor="middle">IOException</text>
+    <text x="270" y="212" text-anchor="middle" font-size="10">(checked)</text>
+    <rect x="385" y="180" width="180" height="38" rx="9" class="boxa"></rect>
+    <text x="475" y="198" text-anchor="middle">OutOfMemoryError</text>
+    <text x="475" y="212" text-anchor="middle" font-size="10">VirtualMachineError…</text>
+    <path d="M160 133 L105 180" class="ln"></path><polygon points="105,180 114,175 111,185" fill="var(--axis)"></polygon>
+    <path d="M195 133 L255 180" class="ln"></path><polygon points="255,180 246,175 249,185" fill="var(--axis)"></polygon>
+    <path d="M475 133 L475 180" class="ln"></path><polygon points="475,180 470,170 480,170" fill="var(--axis)"></polygon>
+    <text x="95" y="248" text-anchor="middle" font-size="11">ArithmeticException</text>
+    <text x="95" y="264" text-anchor="middle" font-size="11">NullPointerException</text>
+    <text x="95" y="280" text-anchor="middle" font-size="11">ArrayIndexOutOfBoundsException</text>
+    <text x="270" y="248" text-anchor="middle" font-size="11">FileNotFoundException</text>
+    <text x="270" y="264" text-anchor="middle" font-size="11">EOFException</text>
+    <text x="270" y="280" text-anchor="middle" font-size="11">SQLException</text>
+    <text x="475" y="248" text-anchor="middle" font-size="11">StackOverflowError</text>
+    <text x="320" y="308" text-anchor="middle" class="figcap">All exception types and errors are subclasses of Throwable; the top of the hierarchy.</text>
+  </svg></div></div><figcaption class="fig-cap">All exception types and errors are subclasses of Throwable; the top of the hierarchy.</figcaption></figure>
+<h3 class="h-section" id="important-methods-of-the-throwable-class">Important methods of the throwable class</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns / does</th></tr></thead><tbody><tr><td><code class="inl">getMessage()</code></td><td>A detailed message about the exception (initialized in the Throwable constructor)</td></tr><tr><td><code class="inl">getCause()</code></td><td>The cause of the exception as a Throwable object</td></tr><tr><td><code class="inl">toString()</code></td><td>The class name concatenated with the result of getMessage()</td></tr><tr><td><code class="inl">printStackTrace()</code></td><td>Prints toString() plus the stack trace to <b>System.err</b> (the error output stream)</td></tr><tr><td><code class="inl">getStackTrace()</code></td><td>An array of StackTraceElement: element 0 is the top of the call stack, the last is the bottom</td></tr><tr><td><code class="inl">fillInStackTrace()</code></td><td>Fills this Throwable with the current stack trace, adding to previous information</td></tr></tbody></table></div></div>
+<h3 class="h-section" id="try-catch-protected-code">try / catch: protected code</h3>
+<p class="prose-book">A method catches an exception with a combination of the <code class="inl">try</code> and <code class="inl">catch</code> keywords. A try/catch block is placed around the code that might throw; the code inside is called <b>protected code</b>:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">ExcepTest.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class ExcepTest
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            int a[] = new int[2];
+            System.out.println("Access element in third index :" + a[3]);
+        }
+        catch (ArrayIndexOutOfBoundsException e)
+        {
+            System.out.println("Exception thrown :" + e);
+        }
+        System.out.println("Out of the block");
+    }
+}</code></code></pre></div></figure>
+<p class="prose-book">You can attach <b>multiple catch blocks</b> for different exception types, and try/catch blocks can be <b>nested</b>, useful when a part of a block may cause one error and the whole block another:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Excepnested.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Excepnested
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            try
+            {
+                System.out.println("going to divide");
+                int b = 39 / 0;                       // ArithmeticException
+            }
+            catch (ArithmeticException e) { System.out.println(e); }
+
+            try
+            {
+                int a[] = new int[5];
+                a[5] = 4;                             // ArrayIndexOutOfBoundsException
+            }
+            catch (ArrayIndexOutOfBoundsException e) { System.out.println(e); }
+
+            System.out.println("Other Statement");
+        }
+        catch (Exception e)
+        {
+            System.out.println("handled");
+        }
+        System.out.println("normal flow..");
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="the-finally-block">The finally block</h3>
+<p class="prose-book">The <b>finally</b> block executes <b>important code</b> such as closing a connection or stream, and it is <b>always executed whether the exception is handled or not</b>. A finally block must follow a try or catch block; each try may have zero or more catch blocks but <b>only one finally</b>:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">TestFinallyBlock.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class TestFinallyBlock
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            int data = 25 / 0;                     // ArithmeticException
+            System.out.println(data);
+        }
+        catch (NullPointerException e)             // WRONG type, not caught
+        {
+            System.out.println(e);
+        }
+        finally
+        {
+            System.out.println("finally block is always executed");
+        }
+        System.out.println("rest of the code...");
+    }
+}</code></code></pre></div></figure>
+<p class="prose-book">Study this output carefully: the exception was <b>not caught</b> (an ArithmeticException can’t match a NullPointerException handler), yet the finally block still ran before the program terminated. That’s the whole point of finally, cleanup code that runs no matter what.</p>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Important facts</p><div class="prose-book">1. A catch clause <b>cannot exist without a try</b> statement. &nbsp;2. finally is <b>not compulsory</b> with try/catch. &nbsp;3. A try block <b>cannot stand alone</b>; it needs at least one catch or a finally. &nbsp;4. <b>No code may sit between</b> try, catch and finally blocks.</div></aside>
+<aside class="callout warn"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Swallowing exceptions = bad practice</p><div class="prose-book">Catching an exception with an <b>empty catch body</b> is called swallowing the exception. The program hides the failure silently; the lecture explicitly flags this as bad programming practice.</div></aside>
+<h3 class="h-section" id="throw-vs-throws">throw vs throws</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">throw</th><th scope="col">throws</th></tr></thead><tbody><tr><td>Used to <b>explicitly throw</b> an exception</td><td>Used to <b>declare</b> an exception in a method signature</td></tr><tr><td>Followed by an <b>instance</b>: <code class="inl">throw new ArithmeticException("divided by 0");</code></td><td>Followed by <b>class names</b>: <code class="inl">throws IOException, InterruptedException</code></td></tr><tr><td>Used <b>inside the method body</b></td><td>Used at the <b>end of the method signature</b></td></tr><tr><td>Throws <b>one</b> exception at a time</td><td>Declares <b>multiple</b> exceptions, comma-separated</td></tr><tr><td>Mainly used for <b>custom exceptions</b></td><td>Works like the catch-or-throw rule: passes the duty to the caller</td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">throwExample.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Example
+{
+    void checkAge(int age)
+    {
+        if (age &lt; 18)
+            throw new ArithmeticException("Not Eligible for voting");
+        else
+            System.out.println("Eligible for voting");
+    }
+
+    public static void main(String args[])
+    {
+        Example obj = new Example();
+        obj.checkAge(13);
+        System.out.println("End Of Program");
+    }
+}</code></code></pre></div></figure>
+<figure class="code-block"><figcaption class="code-head"><span class="file">throwsExample.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Example
+{
+    int division(int a, int b) throws ArithmeticException   // declared
+    {
+        int t = a / b;
+        return t;
+    }
+
+    public static void main(String args[])
+    {
+        Example obj = new Example();
+        try
+        {
+            System.out.println(obj.division(15, 0));
+        }
+        catch (ArithmeticException e)
+        {
+            System.out.println("You shouldn't divide number by zero");
+        }
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="declaring-your-own-exceptions">Declaring your own exceptions</h3>
+<p class="prose-book">You can create custom exception classes. Rules: all exceptions must be <b>children of Throwable</b>; to write a <b>checked</b> exception (enforced by the Handle-or-Declare rule), extend <code class="inl">Exception</code>; to write a <b>runtime</b> exception, extend <code class="inl">RuntimeException</code>. An exception class is like any other class; it can carry useful fields and methods:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">InsufficientFundsException.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class InsufficientFundsException extends Exception   // checked exception
+{
+    private double amount;
+
+    public InsufficientFundsException(double amount)
+    {
+        this.amount = amount;
+    }
+
+    public double getAmount()
+    {
+        return amount;
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="advantages-of-exceptions">Advantages of exceptions</h3>
+<ul class="blk-list unordered"><li><b>Propagating errors up the call stack</b>, low-level code throws, high-level code decides.</li><li><b>Grouping and differentiating error types</b>: separate handler classes for separate failure kinds.</li><li><b>Separating error-handling code from “regular” code</b>; the happy path stays readable.</li></ul>
+<div class="acc-block"><details><summary>Exercise set I: exceptions<svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body prose-book"><ol>
+        <li>Define an exception. What happens to program flow when one occurs?</li>
+        <li>Give three typical reasons for exceptions from the lecture.</li>
+        <li>Compare checked exceptions, unchecked exceptions and errors (who checks them, examples).</li>
+        <li>Which class sits at the top of the exception hierarchy? Name three of its useful methods.</li>
+        <li>What is “protected code”? Write a try/catch that handles division by zero.</li>
+        <li>When does the finally block run? Write a case where the exception is NOT caught, does finally still run?</li>
+        <li>State four structural facts about try/catch/finally (what can exist without what).</li>
+        <li>Give three differences between throw and throws.</li>
+        <li>How do you declare a custom checked exception? A custom runtime exception?</li>
+        <li>What is “swallowing an exception” and why is it bad?</li>
+      </ol>
+      <button class="reveal-btn">Show answers</button>
+      <div class="solution"><div class="sol-label">Answers</div>
+        <ol>
+          <li>An exceptional event during execution that disrupts the normal flow of instructions; processing terminates unless handled.</li>
+          <li>Opening a non-existing file; network connection problem; operands out of range; missing class file; invalid user input (any three).</li>
+          <li>Checked: predicted by programmer, compiler verifies handling (FileNotFoundException). Unchecked/runtime: compiler ignores, programmer's duty (ArithmeticException). Errors: beyond control (memory/JVM/hardware), rarely handled.</li>
+          <li>Throwable. Methods: getMessage(), toString(), printStackTrace(), getCause(), getStackTrace(), fillInStackTrace() (any three).</li>
+          <li>Code inside a try block. <code class="inl">try { int x = 5/0; } catch (ArithmeticException e) { System.out.println(e); }</code></li>
+          <li>Always: whether the exception is handled or not, even when no catch matches (see TestFinallyBlock output).</li>
+          <li>No catch without try; finally is optional; try needs at least one catch or finally; no code between try/catch/finally blocks.</li>
+          <li>throw: explicit, in the body, one instance at a time. throws: declaration, at the signature, comma-separated class names, multiple allowed.</li>
+          <li>Extend Exception (checked), e.g. class MyException extends Exception { }; extend RuntimeException for unchecked.</li>
+          <li>Catching an exception with an empty catch block; it hides failures silently; considered bad practice.</li>
+        </ol>
+      </div></div></details></div>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 9 Quiz: Exceptions</span><span class="qt-count">Optional · 8 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="08-interfaces.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 8</span><span class="ttl">Interfaces</span></span></a><a class="pn-link next" href="10-file-handling.html"><span><span class="dir">Next · 10</span><span class="ttl">File handling</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#what-is-an-exception">What is an exception?</a><a class="lvl3" href="#types-of-exceptions">Types of exceptions</a><a class="lvl3" href="#important-methods-of-the-throwable-class">Important methods of the throwable class</a><a class="lvl3" href="#try-catch-protected-code">try / catch: protected code</a><a class="lvl3" href="#the-finally-block">The finally block</a><a class="lvl3" href="#throw-vs-throws">throw vs throws</a><a class="lvl3" href="#declaring-your-own-exceptions">Declaring your own exceptions</a><a class="lvl3" href="#advantages-of-exceptions">Advantages of exceptions</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 8Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 9 Quiz: Exceptions</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 9 Quiz: Exceptions" data-storage="notequiz:oop:09-exception-handling"><header class="quiz-head"><div><h3>Topic 9 Quiz: Exceptions</h3><p class="q-count">8 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. An exception is…</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9a&quot; value=&quot;0&quot;&gt;A syntax error found by the compiler</span></label>', '<label class="q-opt" data-q="0" data-o="1" data-answer="1"><input type="radio" name="q0" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9a&quot; value=&quot;1&quot;&gt;An event during execution that disrupts the normal flow of the program</span></label>', '<label class="q-opt" data-q="0" data-o="2"><input type="radio" name="q0" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9a&quot; value=&quot;2&quot;&gt;A special kind of interface</span></label>', '<label class="q-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9a&quot; value=&quot;3&quot;&gt;A memory dump</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Exception = exceptional event occurring during execution, disrupting normal flow, but it can be handled.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. FileNotFoundException is which kind?</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0" data-answer="1"><input type="radio" name="q1" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9b&quot; value=&quot;0&quot;&gt;Checked exception</span></label>', '<label class="q-opt" data-q="1" data-o="1"><input type="radio" name="q1" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9b&quot; value=&quot;1&quot;&gt;Unchecked exception</span></label>', '<label class="q-opt" data-q="1" data-o="2"><input type="radio" name="q1" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9b&quot; value=&quot;2&quot;&gt;Error</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9b&quot; value=&quot;3&quot;&gt;Custom exception</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">It's predictable (the file may not exist); the compiler forces you to catch-or-throw it.</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. Which hierarchy statement is TRUE?</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0"><input type="radio" name="q2" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9c&quot; value=&quot;0&quot;&gt;Exception is the superclass of Error</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9c&quot; value=&quot;1&quot;&gt;RuntimeException extends Error</span></label>', '<label class="q-opt" data-q="2" data-o="2" data-answer="1"><input type="radio" name="q2" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9c&quot; value=&quot;2&quot;&gt;All exception types and errors are subclasses of Throwable</span></label>', '<label class="q-opt" data-q="2" data-o="3"><input type="radio" name="q2" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9c&quot; value=&quot;3&quot;&gt;Throwable extends Object&#x27;s Exception</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Throwable sits at the top; Exception and Error are its two main branches.</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. The finally block…</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0"><input type="radio" name="q3" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9d&quot; value=&quot;0&quot;&gt;Runs only when an exception is caught</span></label>', '<label class="q-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9d&quot; value=&quot;1&quot;&gt;Runs only when no exception occurs</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9d&quot; value=&quot;2&quot;&gt;May appear twice per try</span></label>', '<label class="q-opt" data-q="3" data-o="3" data-answer="1"><input type="radio" name="q3" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9d&quot; value=&quot;3&quot;&gt;Is always executed, whether the exception is handled or not</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">finally is for cleanup (closing streams/connections) and always runs, one finally per try, max.</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. Which is ILLEGAL?</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9e&quot; value=&quot;0&quot;&gt;try followed by one catch</span></label>', '<label class="q-opt" data-q="4" data-o="1" data-answer="1"><input type="radio" name="q4" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9e&quot; value=&quot;1&quot;&gt;A catch clause without a try statement</span></label>', '<label class="q-opt" data-q="4" data-o="2"><input type="radio" name="q4" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9e&quot; value=&quot;2&quot;&gt;try followed by finally only</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9e&quot; value=&quot;3&quot;&gt;Nested try/catch blocks</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">catch cannot exist without try. try alone is also illegal: it needs a catch or a finally.</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. throw new ArithmeticException("Not Eligible");; the throw keyword is followed by…</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0" data-answer="1"><input type="radio" name="q5" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9f&quot; value=&quot;0&quot;&gt;An instance of the exception class</span></label>', '<label class="q-opt" data-q="5" data-o="1"><input type="radio" name="q5" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9f&quot; value=&quot;1&quot;&gt;The class name only</span></label>', '<label class="q-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9f&quot; value=&quot;2&quot;&gt;A try block</span></label>', '<label class="q-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9f&quot; value=&quot;3&quot;&gt;A list of exceptions</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">throw takes an instance; throws takes class names. throw is used inside the method body.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. To create a custom CHECKED exception you extend…</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9g&quot; value=&quot;0&quot;&gt;RuntimeException</span></label>', '<label class="q-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9g&quot; value=&quot;1&quot;&gt;Error</span></label>', '<label class="q-opt" data-q="6" data-o="2" data-answer="1"><input type="radio" name="q6" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9g&quot; value=&quot;2&quot;&gt;Exception</span></label>', '<label class="q-opt" data-q="6" data-o="3"><input type="radio" name="q6" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9g&quot; value=&quot;3&quot;&gt;Throwable only, nothing else</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Extend Exception for checked (Handle-or-Declare enforced); extend RuntimeException for unchecked.</div></div></div><div class="quiz-q" data-question="7"><div class="prompt prose-book">8. printStackTrace() prints to which stream?</div><div class="quiz-opts">['<label class="q-opt" data-q="7" data-o="0"><input type="radio" name="q7" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9h&quot; value=&quot;0&quot;&gt;System.out</span></label>', '<label class="q-opt" data-q="7" data-o="1"><input type="radio" name="q7" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9h&quot; value=&quot;1&quot;&gt;System.in</span></label>', '<label class="q-opt" data-q="7" data-o="2"><input type="radio" name="q7" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9h&quot; value=&quot;2&quot;&gt;A log file by default</span></label>', '<label class="q-opt" data-q="7" data-o="3" data-answer="1"><input type="radio" name="q7" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q9h&quot; value=&quot;3&quot;&gt;System.err (the error output stream)</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">It prints toString() plus the stack trace to System.err.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 06 · Streams, character & binary I/O, reader/writer chains">
+<meta name="color-scheme" content="light dark">
+<title>File handling · ICT2122 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link current" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2122</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link current" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2122</a><span>/</span>
+        <span>Chapter 10</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">10</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~5 min read</span>
+      </div>
+      <h1 class="chapter-title">File handling</h1>
+      <p class="chapter-subtitle">Lesson 06 · Streams, character &amp; binary I/O, reader/writer chains</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="oop" data-chapter="10-file-handling" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="getting-to-know-streams">Getting to know streams</h3>
+<p class="prose-book">A <b>stream</b> is simply a <b>flow of characters to and from a program</b>. The other end of the stream can be anything that accepts or generates characters: a <b>console window</b>, a <b>printer</b>, a <b>file on a disk drive</b>, or even <b>another program</b>. Streams have <b>no idea of the structure or meaning</b> of your data, a stream is just a sequence of characters/bonles that your code interprets.</p>
+<p class="prose-book">Java I/O streams come in two flavours:</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Character streams</th><th scope="col">Binary streams</th></tr></thead><tbody><tr><td>Read and write <b>text characters</b> that represent strings</td><td>Read and write individual <b>bytes</b> that represent primitive data types</td></tr><tr><td>Connect to a <b>text file</b> (human-readable)</td><td>Connect to a <b>binary file</b> (machine-readable)</td></tr><tr><td>Chains: FileReader → BufferedReader; FileWriter → BufferedWriter → PrintWriter</td><td>Chains: FileInputStream → BufferedInputStream → DataInputStream; FileOutputStream → BufferedOutputStream → DataOutputStream</td></tr></tbody></table></div></div>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Stream chains"><svg class="fig lg" viewBox="0.0 0.0 640.0 250.0" role="img" aria-label="Stream chains">
+    <text x="320" y="20" text-anchor="middle" class="lbl" fill="var(--primary)">CHARACTER STREAM, reading</text>
+    <rect x="30" y="35" width="120" height="40" rx="9" class="boxp"></rect><text x="90" y="60" text-anchor="middle">student.txt</text>
+    <rect x="200" y="35" width="130" height="40" rx="9" class="box"></rect><text x="265" y="60" text-anchor="middle">FileReader</text>
+    <rect x="380" y="35" width="150" height="40" rx="9" class="box"></rect><text x="455" y="60" text-anchor="middle">BufferedReader</text>
+    <rect x="30" y="110" width="130" height="40" rx="9" class="boxa"></rect><text x="95" y="135" text-anchor="middle">File f = new File("student.txt")</text>
+    <path d="M150 55 L200 55" class="ln"></path><polygon points="200,55 190,50 190,60" fill="var(--axis)"></polygon>
+    <path d="M330 55 L380 55" class="ln"></path><polygon points="380,55 370,50 370,60" fill="var(--axis)"></polygon>
+    <text x="560" y="60" text-anchor="middle" font-size="11">readLine()</text>
+    <text x="320" y="185" text-anchor="middle" class="lbl" fill="var(--primary)">CHARACTER STREAM, writing</text>
+    <rect x="30" y="200" width="130" height="38" rx="9" class="boxp"></rect><text x="95" y="224" text-anchor="middle">student.txt</text>
+    <rect x="200" y="200" width="130" height="38" rx="9" class="box"></rect><text x="265" y="224" text-anchor="middle">FileWriter</text>
+    <rect x="380" y="200" width="150" height="38" rx="9" class="box"></rect><text x="455" y="224" text-anchor="middle">BufferedWriter</text>
+    <rect x="560" y="200" width="70" height="38" rx="9" class="box"></rect><text x="595" y="224" text-anchor="middle" font-size="11">PrintWriter</text>
+    <path d="M560 219 L530 219" class="ln"></path><polygon points="530,219 540,214 540,224" fill="var(--axis)"></polygon>
+    <path d="M330 219 L380 219" class="ln"></path><polygon points="380,219 370,214 370,224" fill="var(--axis)"></polygon>
+    <path d="M160 219 L200 219" class="ln"></path><polygon points="200,219 190,214 190,224" fill="var(--axis)"></polygon>
+  </svg></div></div><figcaption class="fig-cap">Wrapper chains: each layer adds capability (buffering, typed read/write) over the raw file connection.</figcaption></figure>
+<h3 class="h-section" id="character-streams-reading">Character streams: reading</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col">Key constructors</th></tr></thead><tbody><tr><td><b>File</b></td><td>Represents a file on the hard drive; identifies the file to read/write</td><td><code class="inl">File(String path)</code>, <code class="inl">File(URI)</code>, <code class="inl">File(File parent, String child)</code>, <code class="inl">File(String parent, String child)</code></td></tr><tr><td><b>FileReader</b></td><td>Basic reading from a character stream originating from a file, one character at a time</td><td><code class="inl">FileReader(File file)</code>, <code class="inl">FileReader(String path)</code></td></tr><tr><td><b>BufferedReader</b></td><td>Wraps FileReader for efficiency: reads large chunks instead of one byte at a time; can read one character or one <b>line</b> at a time</td><td><code class="inl">BufferedReader(Reader in)</code></td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">MyCharacterReader.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>import java.io.*;
+
+public class MyCharacterReader
+{
+    public static void main(String[] args) throws IOException
+    {
+        // 1. create a File object for the file
+        File f = new File("student.txt");
+
+        // 2. create a FileReader object
+        FileReader fr = new FileReader(f);
+
+        // 3. wrap it in a BufferedReader
+        BufferedReader in = new BufferedReader(fr);
+
+        // 4. read line by line: readLine() returns null at end of file
+        String line = in.readLine();
+        while (line = null)
+        {
+            System.out.println(line);
+            line = in.readLine();
+        }
+
+        // 5. don't forget to close the stream
+        in.close();
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="character-streams-writing">Character streams: writing</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col">Key constructors</th></tr></thead><tbody><tr><td><b>FileWriter</b></td><td>Connects to a File but provides only rudimentary writing</td><td><code class="inl">FileWriter(File)</code>, <code class="inl">FileWriter(File, boolean append)</code>, <code class="inl">FileWriter(String)</code>, <code class="inl">FileWriter(String, boolean append)</code></td></tr><tr><td><b>BufferedWriter</b></td><td>Adds output buffering: data accumulates and is written when the buffer fills or is flushed</td><td><code class="inl">BufferedWriter(Writer out)</code></td></tr><tr><td><b>PrintWriter</b></td><td>The class you actually work with, friendly print()/println() methods; usually wraps the BufferedWriter</td><td><code class="inl">PrintWriter(Writer out)</code>, <code class="inl">PrintWriter(Writer out, boolean flush)</code></td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">MyCharacterWriting.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>import java.io.*;
+
+public class MyCharacterWriting
+{
+    public static void main(String[] args) throws IOException
+    {
+        // REPLACING the file
+        File f = new File("student.txt");
+        FileWriter fw = new FileWriter(f);
+        BufferedWriter bw = new BufferedWriter(fw);
+        PrintWriter out = new PrintWriter(bw);
+
+        // APPENDING instead:  new FileWriter(f, true)  &lt;- note the boolean
+
+        out.print("ID");
+        out.print("\t");
+        out.println("Name");          // print() and println() write text
+
+        out.flush();                  // don't forget to flush...
+        out.close();                  // ...and close
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="binary-streams-reading">Binary streams: reading</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col">Key constructors</th></tr></thead><tbody><tr><td><b>File</b></td><td>Again represents the file itself</td><td><code class="inl">File(String path)</code>, …</td></tr><tr><td><b>FileInputStream</b></td><td>Connects the input stream to the file</td><td><code class="inl">FileInputStream(File)</code>, <code class="inl">FileInputStream(String path)</code></td></tr><tr><td><b>BufferedInputStream</b></td><td>Adds buffering for efficiency</td><td><code class="inl">BufferedInputStream(InputStream in)</code></td></tr><tr><td><b>DataInputStream</b></td><td>The class you actually work with, knows how to read <b>primitive types and strings</b></td><td><code class="inl">DataInputStream(InputStream in)</code></td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">MyBinaryReading.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>import java.io.*;
+
+public class MyBinaryReading
+{
+    public static void main(String[] args) throws IOException
+    {
+        File file = new File("Students.dat");
+        FileInputStream fs     = new FileInputStream(file);
+        BufferedInputStream bs = new BufferedInputStream(fs);
+        DataInputStream in     = new DataInputStream(bs);
+
+        boolean eof = false;
+        while (eof)
+        {
+            try
+            {
+                // you must know the EXACT sequence of values in the file
+                String name = in.readUTF();
+                int id = in.readInt();
+
+                // ... do something with the data here
+            }
+            catch (EOFException e)          // signals end of file
+            {
+                eof = true;
+            }
+            catch (IOException e)
+            {
+                // handle other I/O problems
+            }
+        }
+        in.close();
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="binary-streams-writing">Binary streams: writing</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Class</th><th scope="col">Role</th><th scope="col">Key constructors</th></tr></thead><tbody><tr><td><b>FileOutputStream</b></td><td>Connects to the file but can write only <b>raw bytes</b>, no ints, doubles or strings</td><td><code class="inl">FileOutputStream(File)</code>, <code class="inl">FileOutputStream(File, boolean append)</code>, <code class="inl">FileOutputStream(String)</code>, <code class="inl">FileOutputStream(String, boolean append)</code></td></tr><tr><td><b>BufferedOutputStream</b></td><td>Adds output buffering</td><td><code class="inl">BufferedOutputStream(OutputStream out)</code></td></tr><tr><td><b>DataOutputStream</b></td><td>Adds the ability to write <b>primitive data types and strings</b></td><td><code class="inl">DataOutputStream(OutputStream out)</code></td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">MyBinaryWriting.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>import java.io.*;
+
+public class MyBinaryWriting
+{
+    public static void main(String[] args) throws IOException
+    {
+        // REPLACING:  new FileOutputStream(file)
+        // APPENDING:  new FileOutputStream(file, true)
+        File file = new File("Students.dat");
+        FileOutputStream fos     = new FileOutputStream(file);
+        BufferedOutputStream bos = new BufferedOutputStream(fos);
+        DataOutputStream out     = new DataOutputStream(bos);
+
+        out.writeUTF("Nimal");       // String
+        out.writeInt(101);           // int
+        out.writeDouble(3.75);       // double
+
+        out.flush();                 // don't forget to flush
+        out.close();                 // ...and close
+    }
+}</code></code></pre></div></figure>
+<aside class="callout tip"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Exam pattern: the mirror rule</p><div class="prose-book">Reading and writing chains mirror each other: <b>FileReader → BufferedReader</b> vs <b>FileWriter → BufferedWriter → PrintWriter</b>; and <b>FileInputStream → BufferedInputStream → DataInputStream</b> vs <b>FileOutputStream → BufferedOutputStream → DataOutputStream</b>. Remember: <code class="inl">readUTF()</code> / <code class="inl">writeUTF()</code> handle Strings, and the boolean constructor argument switches to <b>append mode</b>.</div></aside>
+<div class="acc-block"><details><summary>Exercise set J: file handling<svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body prose-book"><ol>
+        <li>Define a stream. Name four possible “other ends” of a stream.</li>
+        <li>What is the difference between character streams and binary streams?</li>
+        <li>Write the full constructor chain for reading a text file line by line.</li>
+        <li>What does readLine() return when the end of the file is reached?</li>
+        <li>How do you open a FileWriter in append mode instead of replace mode?</li>
+        <li>Why is DataInputStream needed on top of FileInputStream?</li>
+        <li>How does the binary-reading loop detect the end of the file?</li>
+        <li>Which two methods must you call after writing, and why?</li>
+        <li>Which class gives you print()/println() for files?</li>
+      </ol>
+      <button class="reveal-btn">Show answers</button>
+      <div class="solution"><div class="sol-label">Answers</div>
+        <ol>
+          <li>A flow of characters to/from a program. Other ends: console window, printer, file on disk, another program.</li>
+          <li>Character streams read/write text characters (strings) for text files; binary streams read/write bytes representing primitive types for binary files.</li>
+          <li>File f = new File("x.txt"); FileReader fr = new FileReader(f); BufferedReader in = new BufferedReader(fr);</li>
+          <li>null.</li>
+          <li>Pass true as the second argument: new FileWriter(f, true).</li>
+          <li>FileInputStream reads only raw bytes; DataInputStream knows how to read primitive types and strings (readInt, readUTF...).</li>
+          <li>The read methods throw EOFException when data runs out, catch it and set the end-of-file flag.</li>
+          <li>out.flush() (push buffered data out) and out.close() (release the resource).</li>
+          <li>PrintWriter.</li>
+        </ol>
+      </div></div></details></div>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 10 Quiz: File Handling</span><span class="qt-count">Optional · 7 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="09-exception-handling.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 9</span><span class="ttl">Exception handling</span></span></a><a class="pn-link next" href="11-database-connectivity-jdbc.html"><span><span class="dir">Next · 11</span><span class="ttl">Database connectivity (JDBC)</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#getting-to-know-streams">Getting to know streams</a><a class="lvl3" href="#character-streams-reading">Character streams: reading</a><a class="lvl3" href="#character-streams-writing">Character streams: writing</a><a class="lvl3" href="#binary-streams-reading">Binary streams: reading</a><a class="lvl3" href="#binary-streams-writing">Binary streams: writing</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 7Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 10 Quiz: File Handling</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 10 Quiz: File Handling" data-storage="notequiz:oop:10-file-handling"><header class="quiz-head"><div><h3>Topic 10 Quiz: File Handling</h3><p class="q-count">7 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. A stream is…</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10a&quot; value=&quot;0&quot;&gt;A kind of class</span></label>', '<label class="q-opt" data-q="0" data-o="1" data-answer="1"><input type="radio" name="q0" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10a&quot; value=&quot;1&quot;&gt;A flow of characters to and from a program</span></label>', '<label class="q-opt" data-q="0" data-o="2"><input type="radio" name="q0" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10a&quot; value=&quot;2&quot;&gt;A network protocol</span></label>', '<label class="q-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10a&quot; value=&quot;3&quot;&gt;A database connection</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Streams move data between the program and console/printer/file/another program, with no idea of the data's meaning.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. The correct chain for reading a TEXT file is…</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0"><input type="radio" name="q1" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10b&quot; value=&quot;0&quot;&gt;FileInputStream → DataInputStream</span></label>', '<label class="q-opt" data-q="1" data-o="1"><input type="radio" name="q1" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10b&quot; value=&quot;1&quot;&gt;FileWriter → PrintWriter</span></label>', '<label class="q-opt" data-q="1" data-o="2" data-answer="1"><input type="radio" name="q1" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10b&quot; value=&quot;2&quot;&gt;File → FileReader → BufferedReader</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10b&quot; value=&quot;3&quot;&gt;File → Scanner → FileReader</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">File identifies the file, FileReader connects, BufferedReader adds buffering + readLine().</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. readLine() returns ____ at the end of the file.</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0" data-answer="1"><input type="radio" name="q2" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10c&quot; value=&quot;0&quot;&gt;null</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10c&quot; value=&quot;1&quot;&gt;-1</span></label>', '<label class="q-opt" data-q="2" data-o="2"><input type="radio" name="q2" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10c&quot; value=&quot;2&quot;&gt;An empty string</span></label>', '<label class="q-opt" data-q="2" data-o="3"><input type="radio" name="q2" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10c&quot; value=&quot;3&quot;&gt;An EOFException</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">The while (line != null) loop is the standard text-reading pattern.</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. Which class can write primitive data types AND strings to a binary file?</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0"><input type="radio" name="q3" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10d&quot; value=&quot;0&quot;&gt;FileWriter</span></label>', '<label class="q-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10d&quot; value=&quot;1&quot;&gt;PrintWriter</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10d&quot; value=&quot;2&quot;&gt;FileOutputStream</span></label>', '<label class="q-opt" data-q="3" data-o="3" data-answer="1"><input type="radio" name="q3" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10d&quot; value=&quot;3&quot;&gt;DataOutputStream</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">FileOutputStream writes only raw bytes; DataOutputStream adds writeInt, writeDouble, writeUTF...</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. new FileWriter(file, true) means…</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10e&quot; value=&quot;0&quot;&gt;Replace the file contents</span></label>', '<label class="q-opt" data-q="4" data-o="1" data-answer="1"><input type="radio" name="q4" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10e&quot; value=&quot;1&quot;&gt;Append to the file</span></label>', '<label class="q-opt" data-q="4" data-o="2"><input type="radio" name="q4" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10e&quot; value=&quot;2&quot;&gt;Read-only mode</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10e&quot; value=&quot;3&quot;&gt;Create a backup first</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">The boolean append flag switches from replacing (false/default) to appending (true).</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. In binary reading, the end of file is detected by…</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0"><input type="radio" name="q5" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10f&quot; value=&quot;0&quot;&gt;readLine() returning null</span></label>', '<label class="q-opt" data-q="5" data-o="1"><input type="radio" name="q5" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10f&quot; value=&quot;1&quot;&gt;A boolean from readEOF()</span></label>', '<label class="q-opt" data-q="5" data-o="2" data-answer="1"><input type="radio" name="q5" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10f&quot; value=&quot;2&quot;&gt;Catching EOFException</span></label>', '<label class="q-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10f&quot; value=&quot;3&quot;&gt;Checking file.length()</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">DataInputStream's read methods throw EOFException when the data runs out, catch it to stop the loop.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. Why does BufferedReader wrap FileReader?</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0" data-answer="1"><input type="radio" name="q6" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10g&quot; value=&quot;0&quot;&gt;To read in large chunks instead of one character at a time, more efficient, and it can read whole lines</span></label>', '<label class="q-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10g&quot; value=&quot;1&quot;&gt;To encrypt the file</span></label>', '<label class="q-opt" data-q="6" data-o="2"><input type="radio" name="q6" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10g&quot; value=&quot;2&quot;&gt;Because FileReader cannot open files</span></label>', '<label class="q-opt" data-q="6" data-o="3"><input type="radio" name="q6" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q10g&quot; value=&quot;3&quot;&gt;To convert text to binary</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Buffering lets the program read from the disk in large chunks; BufferedReader adds readLine() for line-at-a-time reading.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 02 (Part 2) · this, constructor chaining, anonymous objects, GC, static members">
+<meta name="color-scheme" content="light dark">
+<title>this, static & memory · ICT2122 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link current" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2122</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link current" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2122</a><span>/</span>
+        <span>Chapter 3</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">3</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~7 min read</span>
+      </div>
+      <h1 class="chapter-title">this, static &amp; memory</h1>
+      <p class="chapter-subtitle">Lesson 02 (Part 2) · this, constructor chaining, anonymous objects, GC, static members</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="oop" data-chapter="03-this-static-and-memory" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="the-this-keyword">The this keyword</h3>
+<p class="prose-book">Recall the <code class="inl">Account</code> trap from Topic 2: <code class="inl">a = a;</code> did nothing because the parameters shadowed the fields. The solution is the <b><code class="inl">this</code> reference</b>. <b>every object has a reference to itself</b>, represented by the keyword <code class="inl">this</code>:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">The fix</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public void setData(int a, int b)
+{
+    this.a = a;      // this.a = the instance variable; a = the parameter
+    this.b = b;
+}</code></code></pre></div></figure>
+<p class="prose-book">At compilation, <code class="inl">this</code> is effectively replaced by the current object reference (e.g. <code class="inl">myAccount</code>), so the left-hand side becomes the <b>instance variable</b> and the right-hand side the <b>local variable</b>. You can use <code class="inl">this</code> in the body of a class constructor or method to <b>refer to the current object</b>; the instance for which the constructor or method has been called.</p>
+<h3 class="h-section" id="this-constructor-chaining">this(): constructor chaining</h3>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Rules for calling constructors with this</p><div class="prose-book">You can call another constructor <b>only in the very first statement</b> of a constructor using <code class="inl">this(...)</code>. Each constructor can call <b>only one</b> other constructor, but you can <b>chain</b> constructors. You can’t create <b>loops</b> in which constructors call one another.</div></aside>
+<figure class="code-block"><figcaption class="code-head"><span class="file">ConstructorChaining.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Student
+{
+    String name;
+    int id;
+
+    Student()                       // default constructor
+    {
+        this("Unknown", 0);         // chained call. MUST be first statement
+        System.out.println("Default constructor done");
+    }
+
+    Student(String n, int i)        // parameterized constructor
+    {
+        name = n;
+        id = i;
+        System.out.println("Parameterized constructor done");
+    }
+
+    public static void main(String[] args)
+    {
+        Student s = new Student();  // runs parameterized first, then default's body
+    }
+}</code></code></pre></div></figure>
+<p class="prose-book"><b>Constructor chaining</b> refers to the ability to call a constructor inside another constructor, within the same class using <code class="inl">this()</code>, or to a superclass constructor using <code class="inl">super()</code> (covered in Topic 4). Other uses of <code class="inl">this</code>: calling current class methods, passing the current object as an argument, and returning the current object. Also note <code class="inl">System.out.println(this);</code> prints the object’s class name and hash code.</p>
+<h3 class="h-section" id="initializer-blocks">Initializer blocks</h3>
+<p class="prose-book">An <b>initializer block</b> is a lonely block of code placed <b>outside any method, constructor or other block</b>. Initializers are executed <b>whenever an instance is created, regardless of which constructor</b> is used. If a class has more than one initializer, they run in the <b>order they appear</b>, and they are executed <b>before any class constructor</b>:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">InitializerTest.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class InitializerTest
+{
+    {
+        System.out.println("Initializer block executed...");
+    }
+
+    InitializerTest()
+    {
+        System.out.println("Constructor executed");
+    }
+
+    public static void main(String[] args)
+    {
+        new InitializerTest();
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="anonymous-objects">Anonymous objects</h3>
+<p class="prose-book"><b>Anonymous simply means nameless.</b> An object with <b>no reference</b> is an anonymous object. It can be used <b>at the time of object creation only</b>, and it’s a good approach when you need an object just once:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">AnonymousObject.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>Calculation c = new Calculation();   // named reference
+c.fact(5);
+
+new Calculation().fact(5);           // anonymous object: no reference stored</code></code></pre></div></figure>
+<p class="prose-book">How can an object become <b>unreferenced</b> (and hence eligible for garbage collection)? Three ways:</p>
+<ul class="blk-list unordered"><li><b>By nulling the reference</b>. <code class="inl">Employee e = new Employee(); e = null;</code></li><li><b>By assigning a reference to another</b>. <code class="inl">e1 = e2;</code> now the first object is unreferenced</li><li><b>By an anonymous object</b>. <code class="inl">new Employee();</code></li></ul>
+<h3 class="h-section" id="garbage-collection">Garbage collection</h3>
+<p class="prose-book">In Java, <b>garbage means unreferenced objects</b>. <b>Garbage collection (GC)</b> is the process of <b>reclaiming runtime unused memory automatically</b>, a way to destroy unused objects. The Java runtime environment deletes objects when it determines they are no longer being used. It is performed <b>automatically</b> by the garbage collector (a part of the JVM), so Java provides better memory management. Advantages: it makes Java <b>memory efficient</b> because the GC removes unreferenced objects from <b>heap memory</b>, and it needs <b>no extra effort</b> from the programmer.</p>
+<h3 class="h-section" id="working-with-statics">Working with statics</h3>
+<p class="prose-book"><code class="inl">static</code> describes a field or method that is <b>not associated with a particular instance</b> of a class, static members are associated with <b>the class itself</b>. You don’t need to create an instance to access them; you use the <b>class name</b>, not an object reference.</p>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Formula reference cards"><div class="fgrid">
+    <div class="fcard"><div class="f-t">Static field</div><div class="f-b">Declared with <code class="inl">static</code> (e.g. <code class="inl">private static int age;</code>). Created and initialized <b>when the class is first loaded</b>. Fields can be static. <b>local variables cannot</b>.</div></div>
+    <div class="fcard"><div class="f-t">Static method</div><div class="f-b">Associated with the class, not an object. Best-known example: <code class="inl">main</code>: called by the JVM to start an application. Java programs run in a <b>static context by default</b>.</div></div>
+    <div class="fcard"><div class="f-t">Static initializer</div><div class="f-b">A block starting with <code class="inl">static { ... }</code> used to initialize static fields. Runs <b>once</b>, when the class is first loaded, <b>before</b> any constructor.</div></div>
+    <div class="fcard"><div class="f-t">Common uses</div><div class="f-b">Constants, counting instances, serial numbers per object, alternative ways to create instances, and utility functions that need no object at all (like <code class="inl">Math</code>).</div></div>
+  </div></div></div></figure>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Static vs instance: who can call what?</p><div class="prose-book">You can’t access a <b>non-static (instance) method or field from a static method</b>; the static method has no instance to refer to. But you <b>can</b> access static methods and fields from an <b>instance method</b>. Also: you can’t use <code class="inl">static</code> on a local variable inside a method; the code won’t compile.</div></aside>
+<figure class="code-block"><figcaption class="code-head"><span class="file">CountingInstances.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class InstanceCounter
+{
+    private static int count = 0;          // shared by ALL instances
+
+    InstanceCounter()
+    {
+        count++;                           // one more object created
+    }
+
+    public static void main(String[] args)
+    {
+        new InstanceCounter();
+        new InstanceCounter();
+        new InstanceCounter();
+        System.out.println("Instances created: " + count);
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="preventing-a-class-from-being-instantiated">Preventing a class from being instantiated</h3>
+<p class="prose-book">To create a class instance you need at least one <b>public constructor</b>, and if you don’t provide any constructor, Java inserts a public default constructor. So to <b>prevent instantiation</b>, provide a single <b>private constructor</b>:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">MyClass.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class MyClass
+{
+    private MyClass() {}     // prevents instances
+    // static methods and fields go here
+}</code></code></pre></div></figure>
+<p class="prose-book">The classic example is Java’s <b><code class="inl">Math</code> class</b>, you never write <code class="inl">new Math()</code>; you just call <code class="inl">Math.sqrt(2)</code>. This idea is also the heart of the <b>Singleton design pattern</b> (one instance only, accessed statically).</p>
+<aside class="callout info"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Order of initialization (homework answer)</p><div class="prose-book">1. If there is a <b>superclass, initialize it first</b>. &nbsp;2. <b>Static</b> variable declarations and static initializers, <b>in the order they appear</b> in the file. &nbsp;3. <b>Instance</b> variable declarations and instance initializers, in the order they appear. &nbsp;4. <b>The constructor</b>.</div></aside>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Worked example: predict the output</h4></header><div class="example-body prose-book"><div class="cb">
+      <div class="cb-head"><span>OrderTest.java</span><span class="lang">Java</span></div>
+      <pre class="code"><code>public class OrderTest
+{
+    static { System.out.println("1. static initializer"); }
+
+    { System.out.println("2. instance initializer"); }
+
+    OrderTest() { System.out.println("3. constructor"); }
+
+    public static void main(String[] args)
+    {
+        System.out.println("0. main starts");
+        new OrderTest();
+    }
+}</code></pre>
+    </div></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p>Output:</p>
+      <pre style="font-family:Consolas,Menlo,monospace;font-size:.85rem;background:var(--surface2);padding:10px 14px;border-radius:9px;display:inline-block">1. static initializer
+0. main starts
+2. instance initializer
+3. constructor</pre>
+      <p>The static initializer runs when the class is loaded (before main). The instance initializer runs before the constructor at object creation. This matches the order-of-initialization rules exactly.</p></div></details></section>
+<div class="acc-block"><details><summary>Exercise set C: this, static &amp; memory<svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body prose-book"><ol>
+        <li>Why does <code class="inl">a = a;</code> inside <code class="inl">setData(int a, int b)</code> fail to update the field? Give the one-line fix.</li>
+        <li>State the three rules for using <code class="inl">this()</code> to call another constructor.</li>
+        <li>When do instance initializer blocks run, relative to constructors?</li>
+        <li>What is an anonymous object and when is it useful?</li>
+        <li>List three ways an object can become unreferenced.</li>
+        <li>From a static method, can you call an instance method directly? Why? What about the reverse?</li>
+        <li>How do you prevent a class from ever being instantiated? Name a JDK class that does this.</li>
+        <li>Write the four-step order of initialization for a class with a superclass.</li>
+      </ol>
+      <button class="reveal-btn">Show answers</button>
+      <div class="solution"><div class="sol-label">Answers</div>
+        <ol>
+          <li>The parameter shadows the instance variable; both sides refer to the parameter. Fix: <code class="inl">this.a = a;</code></li>
+          <li>Must be the very first statement; each constructor can call only one other; no loops of mutual calls.</li>
+          <li>Before any constructor, every time an instance is created, regardless of which constructor is used (in source order if several).</li>
+          <li>An object with no reference variable; useful when the object is needed only once, e.g. <code class="inl">new Calculation().fact(5);</code></li>
+          <li>Nulling the reference (<code class="inl">e = null</code>); assigning the reference to another object (<code class="inl">e1 = e2</code>); creating an anonymous object (<code class="inl">new Employee()</code>).</li>
+          <li>No: a static method has no instance to refer to. Yes: instance methods can access static members freely.</li>
+          <li>Provide a single private constructor. Example: <code class="inl">Math</code>.</li>
+          <li>Superclass first → static declarations/initializers (source order) → instance declarations/initializers (source order) → the constructor.</li>
+        </ol>
+      </div></div></details></div>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 3 Quiz: this, static &amp; Memory</span><span class="qt-count">Optional · 8 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="02-classes-and-objects.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 2</span><span class="ttl">Classes &amp; objects</span></span></a><a class="pn-link next" href="04-inheritance.html"><span><span class="dir">Next · 4</span><span class="ttl">Inheritance</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#the-this-keyword">The this keyword</a><a class="lvl3" href="#this-constructor-chaining">this(): constructor chaining</a><a class="lvl3" href="#initializer-blocks">Initializer blocks</a><a class="lvl3" href="#anonymous-objects">Anonymous objects</a><a class="lvl3" href="#garbage-collection">Garbage collection</a><a class="lvl3" href="#working-with-statics">Working with statics</a><a class="lvl3" href="#preventing-a-class-from-being-instantiated">Preventing a class from being instantiated</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 8Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 3 Quiz: this, static &amp; Memory</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 3 Quiz: this, static &amp; Memory" data-storage="notequiz:oop:03-this-static-and-memory"><header class="quiz-head"><div><h3>Topic 3 Quiz: this, static &amp; Memory</h3><p class="q-count">8 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. The this keyword refers to…</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3a&quot; value=&quot;0&quot;&gt;The parent class object</span></label>', '<label class="q-opt" data-q="0" data-o="1" data-answer="1"><input type="radio" name="q0" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3a&quot; value=&quot;1&quot;&gt;The current object; the instance for which the method/constructor was called</span></label>', '<label class="q-opt" data-q="0" data-o="2"><input type="radio" name="q0" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3a&quot; value=&quot;2&quot;&gt;The class itself</span></label>', '<label class="q-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3a&quot; value=&quot;3&quot;&gt;The last created object</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Every object carries a reference to itself, this. It disambiguates fields from shadowing parameters.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. A call to this(...) inside a constructor must be…</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0"><input type="radio" name="q1" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3b&quot; value=&quot;0&quot;&gt;The last statement</span></label>', '<label class="q-opt" data-q="1" data-o="1"><input type="radio" name="q1" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3b&quot; value=&quot;1&quot;&gt;Inside a static block</span></label>', '<label class="q-opt" data-q="1" data-o="2" data-answer="1"><input type="radio" name="q1" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3b&quot; value=&quot;2&quot;&gt;The very first statement</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3b&quot; value=&quot;3&quot;&gt;Wrapped in try/catch</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">this(...) can only be the first statement of a constructor; each constructor may call only one other.</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. In the Account example, why did showData() print 0 and 0?</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0" data-answer="1"><input type="radio" name="q2" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3c&quot; value=&quot;0&quot;&gt;Parameters shadowed the instance variables, so a=a assigned the parameter to itself</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3c&quot; value=&quot;1&quot;&gt;The fields were private</span></label>', '<label class="q-opt" data-q="2" data-o="2"><input type="radio" name="q2" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3c&quot; value=&quot;2&quot;&gt;setData was never called</span></label>', '<label class="q-opt" data-q="2" data-o="3"><input type="radio" name="q2" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3c&quot; value=&quot;3&quot;&gt;Java does not allow int parameters</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Local variables (parameters) shadowed the fields; the fix is this.a = a; this.b = b;</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. An anonymous object is…</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0"><input type="radio" name="q3" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3d&quot; value=&quot;0&quot;&gt;An object with no fields</span></label>', '<label class="q-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3d&quot; value=&quot;1&quot;&gt;An object of an abstract class</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3d&quot; value=&quot;2&quot;&gt;An object created inside a static method</span></label>', '<label class="q-opt" data-q="3" data-o="3" data-answer="1"><input type="radio" name="q3" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3d&quot; value=&quot;3&quot;&gt;An object that has no reference</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Anonymous = nameless: no reference variable holds it, e.g. new Calculation().fact(5);</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. Garbage collection in Java removes…</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3e&quot; value=&quot;0&quot;&gt;All objects older than one hour</span></label>', '<label class="q-opt" data-q="4" data-o="1" data-answer="1"><input type="radio" name="q4" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3e&quot; value=&quot;1&quot;&gt;Unreferenced objects from heap memory, automatically</span></label>', '<label class="q-opt" data-q="4" data-o="2"><input type="radio" name="q4" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3e&quot; value=&quot;2&quot;&gt;Static variables no longer used</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3e&quot; value=&quot;3&quot;&gt;Compiled .class files</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">GC = automatic reclaiming of unused (unreferenced) objects from heap memory, done by the JVM.</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. Static fields are created and initialized…</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0" data-answer="1"><input type="radio" name="q5" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3f&quot; value=&quot;0&quot;&gt;When the class is first loaded</span></label>', '<label class="q-opt" data-q="5" data-o="1"><input type="radio" name="q5" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3f&quot; value=&quot;1&quot;&gt;Every time an object is created</span></label>', '<label class="q-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3f&quot; value=&quot;2&quot;&gt;When the program exits</span></label>', '<label class="q-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3f&quot; value=&quot;3&quot;&gt;Only inside constructors</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Static members belong to the class; they are initialized at class load time, before any object exists.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. Which is TRUE about static and instance access?</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3g&quot; value=&quot;0&quot;&gt;Static methods can directly access instance fields</span></label>', '<label class="q-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3g&quot; value=&quot;1&quot;&gt;Instance methods cannot access static fields</span></label>', '<label class="q-opt" data-q="6" data-o="2" data-answer="1"><input type="radio" name="q6" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3g&quot; value=&quot;2&quot;&gt;Static methods cannot access instance members directly, but instance methods can access static members</span></label>', '<label class="q-opt" data-q="6" data-o="3"><input type="radio" name="q6" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3g&quot; value=&quot;3&quot;&gt;Neither can access the other</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">A static method has no instance to work with; instance methods always have access to static members.</div></div></div><div class="quiz-q" data-question="7"><div class="prompt prose-book">8. To prevent a class from being instantiated…</div><div class="quiz-opts">['<label class="q-opt" data-q="7" data-o="0"><input type="radio" name="q7" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3h&quot; value=&quot;0&quot;&gt;Declare it abstract only</span></label>', '<label class="q-opt" data-q="7" data-o="1" data-answer="1"><input type="radio" name="q7" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3h&quot; value=&quot;1&quot;&gt;Provide a single private constructor</span></label>', '<label class="q-opt" data-q="7" data-o="2"><input type="radio" name="q7" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3h&quot; value=&quot;2&quot;&gt;Make all fields static</span></label>', '<label class="q-opt" data-q="7" data-o="3"><input type="radio" name="q7" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q3h&quot; value=&quot;3&quot;&gt;Override the new keyword</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">A private constructor blocks instance creation from outside; the Math class technique, and the basis of Singleton.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

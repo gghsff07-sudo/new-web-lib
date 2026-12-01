@@ -1,0 +1,79 @@
+/* Study Hub 2027 — page styles (home, quiz, flashcards, pdf, archive, misc) */
+.skip-link:focus{position:fixed;top:.5rem;left:.5rem;width:auto;height:auto;padding:.5rem .9rem;background:var(--accent);color:var(--accent-contrast);border-radius:8px;z-index:99;clip:auto;margin:0;overflow:visible}
+.navlink{padding:.45rem .7rem;border-radius:8px;color:var(--ink-muted);font-weight:600;font-size:.88rem;white-space:nowrap}
+.navlink:hover{color:var(--ink);background:var(--paper-sunken);text-decoration:none}
+.navlink.active{color:var(--accent-ink);background:var(--accent-soft)}
+.brand-edition{font-size:.62rem;font-weight:600;color:var(--ink-faint);letter-spacing:.06em;align-self:flex-start;margin-top:2px}
+[data-theme="light"] .theme-moon{display:none}
+[data-theme="dark"] .theme-sun{display:none}
+.iconbtn .ic{width:18px;height:18px}
+.min-w-0{min-width:0}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:.75rem .9rem;border-bottom:1px solid var(--hairline)}
+.drawer-scroll{flex:1;min-height:0;overflow-y:auto}
+/* hero + home */
+.hero{background:var(--grad-hero);color:#fff;position:relative;overflow:hidden}
+.hero-inner{padding-top:3.5rem;padding-bottom:3.5rem}
+.hero-eyebrow{font-family:var(--font-mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.grad-text{background:linear-gradient(120deg,#fef3c7,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:1rem;max-width:44rem;font-size:clamp(.95rem,2.2vw,1.08rem);opacity:.92;line-height:1.7}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.75rem;margin-top:1.75rem}
+.hero-stats .stat b{font-family:var(--font-display);font-size:1.55rem;display:block}
+.hero-stats .stat span{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.hero-search{margin-top:1.6rem;display:flex;align-items:center;gap:.6rem;max-width:520px;background:color-mix(in srgb,#fff 16%,transparent);border:1px solid color-mix(in srgb,#fff 32%,transparent);border-radius:12px;padding:.7rem .95rem;backdrop-filter:blur(6px)}
+.hero-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.95rem}
+.hero-search input::placeholder{color:rgba(255,255,255,.65)}
+.hero-search .ic{color:rgba(255,255,255,.8)}
+.home-sec{margin-top:2.75rem}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.1rem}
+.sec-head h2{font-size:1.35rem;font-weight:600}
+.see-all{font-size:.88rem;font-weight:600;color:var(--accent-ink)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.empty-search{margin-top:1rem;text-align:center;color:var(--ink-muted)}
+.book-card{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem}
+.bc-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.bc-code{font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--accent-ink)}
+.bc-title{font-size:1.05rem;font-weight:600;line-height:1.35}
+.bc-tag{font-size:.84rem;color:var(--ink-muted);line-height:1.55;flex:1}
+.bc-stats{display:flex;flex-wrap:wrap;gap:.35rem .5rem}
+.bc-stats span{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-faint);border:1px solid var(--hairline);border-radius:999px;padding:.12rem .5rem}
+.bc-progress{display:flex;align-items:center;gap:.6rem;margin-top:.25rem}
+.bc-progress .progressbar{flex:1}
+.arch-card{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem}
+.arch-card h3{font-size:1rem}
+.arch-card p{font-size:.84rem;color:var(--ink-muted);line-height:1.55;flex:1}
+.tool-card{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem}
+.tool-ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink)}
+.tool-card h3{font-size:1rem}
+.tool-card p{font-size:.84rem;color:var(--ink-muted);line-height:1.55;flex:1}
+/* page hero (inner pages) */
+.page-hero{padding:1.75rem 0 1.25rem}
+.page-hero h1{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:600;margin-top:.3rem}
+.page-hero .hero-sub{color:var(--ink-muted);opacity:1;margin-top:.5rem;max-width:40rem}
+/* quiz pages */
+.quiz-page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:.9rem 0 1.4rem}
+.quiz-page-head h1{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:600}
+.qp-actions{display:flex;align-items:center;gap:.6rem}
+.qa-card{border:1px solid var(--hairline);border-radius:12px;background:var(--paper-raised);box-shadow:var(--shadow-card);margin:.6rem 0;overflow:hidden}
+.qa-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.85rem 1rem;font-weight:500}
+.qa-card summary::-webkit-details-marker{display:none}
+.qa-card summary:hover{background:var(--paper-sunken)}
+.qa-card .chev{transition:transform .15s ease;color:var(--ink-muted);flex:none}
+.qa-card[open] summary .chev{transform:rotate(180deg)}
+.qa-card .qa-a{border-top:1px solid var(--hairline);padding:.85rem 1rem;font-size:.95rem;color:var(--ink-muted)}
+.qa-q{line-height:1.55}
+.qb-sec>:first-child{margin-top:0}
+/* flashcards page */
+.flash-deck-sec{margin-top:2rem}
+/* pdf */
+.pdf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem;padding:1rem}
+.pdf-main{min-width:240px;flex:1}
+.pdf-main h3{font-size:1rem}
+.pdf-main p{font-size:.85rem;color:var(--ink-muted);margin:.25rem 0 .5rem}
+.pdf-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+/* archive */
+.arch-tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.6rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin;position:sticky;top:var(--topbar-h);background:var(--paper);z-index:5}
+.arch-tab{flex:none;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--hairline);background:var(--paper-raised);color:var(--ink-muted);font-weight:600;font-size:.85rem;cursor:pointer}
+.arch-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)}
+.arch-pane{animation:fade-in .25s ease}
+.ch-link .sub{display:block;font-size:.72rem;color:var(--ink-faint)}

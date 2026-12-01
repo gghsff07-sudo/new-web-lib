@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 03 (Part 1) · extends, super, overriding vs hiding, final, casting, instanceof">
+<meta name="color-scheme" content="light dark">
+<title>Inheritance · ICT2122 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link current" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2122</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link current" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2122</a><span>/</span>
+        <span>Chapter 4</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">4</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~8 min read</span>
+      </div>
+      <h1 class="chapter-title">Inheritance</h1>
+      <p class="chapter-subtitle">Lesson 03 (Part 1) · extends, super, overriding vs hiding, final, casting, instanceof</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="oop" data-chapter="04-inheritance" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="what-is-inheritance">What is inheritance?</h3>
+<p class="prose-book"><b>Inheritance</b> is when one object (the <b>subclass</b>) acquires all the properties and behaviors of another object (the <b>superclass</b>). It lets you create classes that are <b>derived</b> from other classes. A class that is derived from another is called a <b>subclass</b> (also <i>derived class, extended class, child class</i>); the class from which it is derived is the <b>superclass</b> (also <i>base class, parent class</i>).</p>
+<ul class="blk-list unordered"><li>A derived class <b>automatically takes on all the behavior and attributes</b> of its base class, fields, methods, and nested classes are inherited.</li><li>A derived class can <b>add features</b> (its own methods and fields) and can also <b>change behavior</b> provided by the base class (overriding).</li><li>Inheritance is best used to implement <b>is-a</b> relationships, a Car <i>is a</i> Vehicle. This is why inheritance is sometimes referred to as <b>specialization</b>.</li></ul>
+<p class="prose-book">The <b>direct superclass</b> is the class the subclass explicitly extends; an <b>indirect superclass</b> is any class above it in the hierarchy. The Java class hierarchy begins with class <b><code class="inl">Object</code></b> (in <code class="inl">java.lang</code>). <b>every class in Java directly or indirectly extends Object</b>. Java supports only <b>single inheritance</b> of classes: each class has exactly <b>one direct superclass</b>.</p>
+<h3 class="h-section" id="creating-subclasses-the-vehicle-car-example">Creating subclasses: the vehicle/car example</h3>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Vehicle.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Vehicle
+{
+    double speed = 40.0;
+    public String color = "White";
+
+    public void start()
+    {
+        System.out.println("Starting ....");
+    }
+}</code></code></pre></div></figure>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Car.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Car extends Vehicle      // Car is derived from Vehicle
+{
+    public void drive()               // added behaviour specific to Car
+    {
+        System.out.println("Driving ....");
+    }
+}</code></code></pre></div></figure>
+<figure class="code-block"><figcaption class="code-head"><span class="file">VehicleDemo.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>class VehicleDemo
+{
+    public static void main(String[] args)
+    {
+        System.out.println("Creating a Car");
+        Car c = new Car();
+        c.start();     // inherited from Vehicle
+        c.drive();     // defined in Car
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="access-modifiers-under-inheritance">Access modifiers under inheritance</h3>
+<p class="prose-book">The lecture homework asks you to access <code class="inl">speed</code> through a Car object after changing its modifier to <code class="inl">public</code>, <code class="inl">private</code>, <code class="inl">protected</code> and default. The observed behaviour:</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Modifier of speed in Vehicle</th><th scope="col">Can VehicleDemo (other package/class) read c.speed?</th></tr></thead><tbody><tr><td><code class="inl">public</code></td><td>Yes: visible everywhere</td></tr><tr><td><code class="inl">protected</code></td><td>Yes if in same package or a subclass; otherwise no</td></tr><tr><td>default (no keyword)</td><td>Only within the same package</td></tr><tr><td><code class="inl">private</code></td><td>No: not even to subclasses; only inside Vehicle itself</td></tr></tbody></table></div></div>
+<aside class="callout warn"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Key nuance</p><div class="prose-book">Private members are still <b>inherited</b> (they exist inside the subclass object) but they are <b>not directly accessible</b> from subclass code, you need public/protected accessors to reach them.</div></aside>
+<h3 class="h-section" id="types-of-inheritance-in-java">Types of inheritance in Java</h3>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Inheritance types"><svg class="fig lg" viewBox="0.0 0.0 640.0 330.0" role="img" aria-label="Inheritance types">
+    <!-- Single -->
+    <rect x="40" y="30" width="120" height="34" rx="8" class="boxp"></rect><text x="100" y="52" text-anchor="middle" class="lbl">A</text>
+    <rect x="40" y="120" width="120" height="34" rx="8" class="box"></rect><text x="100" y="142" text-anchor="middle">B extends A</text>
+    <path d="M100 64 L100 120" class="ln"></path><polygon points="100,120 95,110 105,110" fill="var(--axis)"></polygon>
+    <text x="100" y="180" text-anchor="middle" class="lbl" fill="var(--primary)">Single</text>
+    <!-- Multilevel -->
+    <rect x="210" y="30" width="120" height="34" rx="8" class="boxp"></rect><text x="270" y="52" text-anchor="middle" class="lbl">A</text>
+    <rect x="210" y="120" width="120" height="34" rx="8" class="box"></rect><text x="270" y="142" text-anchor="middle">B</text>
+    <rect x="210" y="210" width="120" height="34" rx="8" class="box"></rect><text x="270" y="232" text-anchor="middle">C</text>
+    <path d="M270 64 L270 120" class="ln"></path><polygon points="270,120 265,110 275,110" fill="var(--axis)"></polygon>
+    <path d="M270 154 L270 210" class="ln"></path><polygon points="270,210 265,200 275,200" fill="var(--axis)"></polygon>
+    <text x="270" y="270" text-anchor="middle" class="lbl" fill="var(--primary)">Multilevel</text>
+    <!-- Hierarchical -->
+    <rect x="380" y="30" width="120" height="34" rx="8" class="boxp"></rect><text x="440" y="52" text-anchor="middle" class="lbl">A</text>
+    <rect x="330" y="120" width="100" height="34" rx="8" class="box"></rect><text x="380" y="142" text-anchor="middle">B</text>
+    <rect x="450" y="120" width="100" height="34" rx="8" class="box"></rect><text x="500" y="142" text-anchor="middle">C</text>
+    <path d="M440 64 L380 120" class="ln"></path><polygon points="380,120 375,111 386,113" fill="var(--axis)"></polygon>
+    <path d="M440 64 L500 120" class="ln"></path><polygon points="500,120 494,111 505,113" fill="var(--axis)"></polygon>
+    <text x="440" y="180" text-anchor="middle" class="lbl" fill="var(--primary)">Hierarchical</text>
+    <!-- Hybrid -->
+    <rect x="540" y="30" width="90" height="34" rx="8" class="boxp"></rect><text x="585" y="52" text-anchor="middle" class="lbl">A</text>
+    <rect x="540" y="120" width="90" height="34" rx="8" class="box"></rect><text x="585" y="142" text-anchor="middle">B</text>
+    <rect x="540" y="210" width="90" height="34" rx="8" class="box"></rect><text x="585" y="232" text-anchor="middle">D</text>
+    <path d="M585 64 L585 120" class="ln"></path><polygon points="585,120 580,110 590,110" fill="var(--axis)"></polygon>
+    <path d="M585 154 L585 210" class="ln"></path><polygon points="585,210 580,200 590,200" fill="var(--axis)"></polygon>
+    <text x="585" y="270" text-anchor="middle" class="lbl" fill="var(--primary)">Hybrid</text>
+    <text x="320" y="310" text-anchor="middle" fill="var(--danger)" class="lbl">Multiple inheritance of classes: NOT supported in Java (diamond problem)</text>
+  </svg></div></div><figcaption class="fig-cap">The four supported class-inheritance shapes. Arrows point from subclass to superclass.</figcaption></figure>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Diamond problem"><svg class="fig sm" viewBox="0.0 0.0 340.0 212.0" role="img" aria-label="Diamond problem">
+    <rect x="120" y="20" width="100" height="34" rx="8" class="boxp"></rect><text x="170" y="42" text-anchor="middle" class="lbl">A</text>
+    <rect x="30" y="95" width="100" height="34" rx="8" class="box"></rect><text x="80" y="117" text-anchor="middle">B</text>
+    <rect x="210" y="95" width="100" height="34" rx="8" class="box"></rect><text x="240" y="117" text-anchor="middle">C</text>
+    <rect x="120" y="170" width="100" height="34" rx="8" class="boxa"></rect><text x="170" y="192" text-anchor="middle">D ?</text>
+    <path d="M80 95 L140 54" class="ln"></path><polygon points="140,54 130,58 137,66" fill="var(--axis)"></polygon>
+    <path d="M240 95 L200 54" class="ln"></path><polygon points="200,54 203,66 210,58" fill="var(--axis)"></polygon>
+    <path d="M100 129 L130 170" class="dashed"></path><path d="M220 129 L195 170" class="dashed"></path>
+    <text x="170" y="150" text-anchor="middle" fill="var(--danger)" font-size="11">which copy of A's members does D get?</text>
+  </svg></div></div><figcaption class="fig-cap">The diamond problem: why Java refuses class D extends B, C. The workaround: interfaces (Topic 8).</figcaption></figure>
+<h3 class="h-section" id="overriding-instance-methods">Overriding instance methods</h3>
+<p class="prose-book">An instance method in a subclass with the <b>same signature</b> (name, plus the number and type of its parameters) and <b>return type</b> as an instance method in the superclass <b>overrides</b> the superclass’s method. Always use the <b><code class="inl">@Override</code> annotation</b> so the compiler catches mistakes. Two special rules:</p>
+<ul class="blk-list unordered"><li><b>Return type</b>: an overriding method may return a <b>covariant return type</b> (a subclass of the original return type).</li><li><b>Access modifier</b>: the overriding method can allow <b>more, but not less</b>, access than the overridden method. A <code class="inl">protected</code> superclass method can be made <code class="inl">public</code> in the subclass (✓) but not <code class="inl">private</code> (✗).</li></ul>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Car.java (overriding)</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Car extends Vehicle
+{
+    @Override
+    public void start()
+    {
+        System.out.println("Car is Starting ....");
+        super.start();               // optionally still run the parent version
+    }
+
+    public void drive()
+    {
+        System.out.println("Driving ....");
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="hiding-static-methods-and-fields">Hiding static methods and fields</h3>
+<p class="prose-book">If a subclass defines a <b>static</b> method with the same signature as a static method in the superclass, the subclass method <b>hides</b> the superclass one (it does not override it). Similarly, a field with the same name as a superclass field <b>hides</b> it, even if their types differ, and the superclass field must be reached through <code class="inl">super</code>. Hiding fields is generally <b>not recommended</b> because it makes code difficult to read.</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Superclass instance method</th><th scope="col">Superclass static method</th></tr></thead><tbody><tr><td><b>Subclass instance method</b></td><td><b>Overrides</b></td><td>Compile-time error</td></tr><tr><td><b>Subclass static method</b></td><td>Compile-time error</td><td><b>Hides</b></td></tr></tbody></table></div></div>
+<h3 class="h-section" id="this-vs-super-in-subclasses">this vs super in subclasses</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Keyword</th><th scope="col">Meaning</th><th scope="col">Forms</th></tr></thead><tbody><tr><td><code class="inl">this</code></td><td>Refers to the <b>current object instance</b>; distinguishes a field from a parameter/local with the same name</td><td><code class="inl">this.field</code>, <code class="inl">this.method()</code>, <code class="inl">this(...)</code></td></tr><tr><td><code class="inl">super</code></td><td>Accesses the members of the <b>superclass</b> from the subclass</td><td><code class="inl">super.field</code>, <code class="inl">super.method()</code>, <code class="inl">super(...)</code></td></tr></tbody></table></div></div>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Using super: fields and methods</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>// In Vehicle:  public String color = "White";
+
+public void printColor()          // inside Car
+{
+    color = "Red";                                   // this.color (Car's copy)
+    System.out.println("Car color : " + color);
+    System.out.println("Vehicle color : " + super.color);   // parent's field
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="constructors-in-subclasses">Constructors in subclasses</h3>
+<p class="prose-book">Instantiating a subclass object <b>begins a chain of constructor calls</b>. The subclass constructor, before performing its own tasks, explicitly uses <code class="inl">super</code> to call one of its direct superclass constructors, or <b>implicitly calls the superclass’s default (no-arg) constructor</b>. Each superclass constructor in turn calls the one above it, and <b>the last constructor called in the chain is always Object’s constructor</b>. The original subclass constructor’s body finishes executing <b>last</b>.</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">ConstructorChain.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>class A
+{
+    A() { System.out.println("Inside A's Constructor"); }
+}
+
+class B extends A
+{
+    B(String s)
+    {
+        System.out.println("Inside B's Parameterized Constructor");
+        System.out.println(s);
+    }
+}
+
+class App
+{
+    public static void main(String[] args)
+    {
+        B obj = new B("Hello");
+    }
+}</code></code></pre></div></figure>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Things to remember about super()</p><div class="prose-book">1. The <code class="inl">super()</code> call must be the <b>very first statement</b> in the constructor. &nbsp;2. If you don’t explicitly call <code class="inl">super</code>, the compiler inserts a call to the <b>default constructor of the base class</b>, so the base class <b>must have</b> a default constructor, otherwise the program <b>refuses to compile</b>. &nbsp;3. The chaining continues all the way up to <code class="inl">Object</code>, which has no superclass.</div></aside>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Worked example: with and without super</h4></header><div class="example-body prose-book"><div class="cb">
+      <div class="cb-head"><span>BoxWeight.java. WITHOUT super (won't compile)</span><span class="lang">Java</span></div>
+      <pre class="code"><code>public class BoxWeight extends Box
+{
+    double weight;
+
+    BoxWeight(double w, double h, double d, double m)
+    {
+        width = w;      // compiler still inserts super() as first statement, 
+        height = h;     // but Box has NO default constructor (only Box(w,h,d))
+        depth = d;      // =&gt; compile error
+        weight = m;
+    }
+}</code></pre>
+    </div>
+    <div class="cb">
+      <div class="cb-head"><span>BoxWeight.java. WITH super (correct)</span><span class="lang">Java</span></div>
+      <pre class="code"><code>public class BoxWeight extends Box
+{
+    double weight;
+
+    BoxWeight(double w, double h, double d, double m)
+    {
+        super(w, h, d);     // calls Box(double, double, double): first statement
+        weight = m;
+    }
+}</code></pre>
+    </div></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p>Because <code class="inl">Box</code> defines only a parameterized constructor, it has <b>no default constructor</b>. The first version fails: Java silently inserts <code class="inl">super()</code> before <code class="inl">width = w;</code>, and there is no <code class="inl">Box()</code> to call. The second version explicitly calls <code class="inl">super(w, h, d)</code>, reusing the parent’s initialization logic, cleaner and it compiles.</p></div></details></section>
+<h3 class="h-section" id="the-final-keyword">The final keyword</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Applied to</th><th scope="col">Effect</th><th scope="col">Example</th></tr></thead><tbody><tr><td><b>variable</b></td><td>A <b>constant</b>: value cannot change after initialization</td><td><code class="inl">final double PI = 3.14;</code></td></tr><tr><td><b>method</b></td><td>Cannot be <b>overridden</b> by a subclass</td><td><code class="inl">public final void eat() { }</code></td></tr><tr><td><b>class</b></td><td>Cannot be used as a <b>base class</b> (cannot be extended); all its methods are effectively final too</td><td><code class="inl">public final class MyConstants { }</code></td></tr></tbody></table></div></div>
+<h3 class="h-section" id="casting-objects-and-determining-type">Casting objects &amp; determining type</h3>
+<p class="prose-book"><b>Casting</b> means taking an object of one type and using it as another type, among the types permitted by inheritance:</p>
+<ul class="blk-list unordered"><li><b>Implicit casting (upcasting)</b>: subclass to superclass, done automatically:
+      <code class="inl">Object obj = new Car();</code> (Object is an indirect superclass) or <code class="inl">Vehicle v = new Car();</code> (direct superclass).</li><li><b>Explicit casting (downcasting)</b>: superclass to subclass, requires the parentheses syntax:
+      <code class="inl">Car myCar = obj;</code> → compile-time error; <code class="inl">Car myCar = (Car) obj;</code> → OK.</li></ul>
+<p class="prose-book">Use the <b><code class="inl">instanceof</code></b> operator to determine an object’s type at runtime:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">InstanceCheck.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>Vehicle v  = new Vehicle();
+Car c      = new Car();
+Vehicle v2 = new Car();
+
+c instanceof Car       // true
+c instanceof Vehicle   // true  (Car is-a Vehicle)
+c instanceof Object    // true  (everything is-a Object)
+
+v instanceof Car       // false (a plain Vehicle is not a Car)</code></code></pre></div></figure>
+<div class="acc-block"><details><summary>Exercise set D: inheritance<svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body prose-book"><ol>
+        <li>Define subclass and superclass, listing the three alternative names for each.</li>
+        <li>Which relationship does inheritance best implement? Give an example.</li>
+        <li>What is the difference between a direct and an indirect superclass? Which class is at the top of every Java hierarchy?</li>
+        <li>Name the four supported types of inheritance and the one unsupported type. Why is it unsupported?</li>
+        <li>Write the two rules an overriding method must follow regarding return type and access modifier.</li>
+        <li>Complete the 2×2 table: subclass instance/static method vs superclass instance/static method.</li>
+        <li>List the three forms of the super keyword.</li>
+        <li>What happens if a subclass constructor does not explicitly call super() and the parent has no default constructor?</li>
+        <li>State the effect of final on a variable, a method, and a class.</li>
+        <li>Which of these compile: <code class="inl">Vehicle v = new Car();</code> / <code class="inl">Car c = v;</code> / <code class="inl">Car c = (Car) v;</code> (with v of type Vehicle)?</li>
+      </ol>
+      <button class="reveal-btn">Show answers</button>
+      <div class="solution"><div class="sol-label">Answers</div>
+        <ol>
+          <li>Subclass (derived / extended / child class) inherits from superclass (base / parent class).</li>
+          <li>is-a relationships, e.g. a Car is a Vehicle.</li>
+          <li>Direct: explicitly extended. Indirect: any class higher up. Every class ultimately extends Object (java.lang).</li>
+          <li>Single, multilevel, hierarchical, hybrid. Multiple inheritance of classes is not supported; the diamond problem (ambiguity over which parent's members are inherited).</li>
+          <li>Same signature; may return a covariant (subclass) return type; access may widen (protected → public) but never narrow (→ private).</li>
+          <li>instance×instance = overrides; static×static = hides; mixed pairs = compile-time errors.</li>
+          <li><code class="inl">super.field</code>, <code class="inl">super.method()</code>, <code class="inl">super(...)</code> (constructor call, first statement).</li>
+          <li>Compile error: the compiler inserts super() but there is no default constructor to call.</li>
+          <li>final variable = constant; final method = cannot be overridden; final class = cannot be extended.</li>
+          <li>First compiles (upcasting, implicit). Second fails (downcasting needs explicit cast). Third compiles (explicit downcast).</li>
+        </ol>
+      </div></div></details></div>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 4 Quiz: Inheritance</span><span class="qt-count">Optional · 8 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="03-this-static-and-memory.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 3</span><span class="ttl">this, static &amp; memory</span></span></a><a class="pn-link next" href="05-polymorphism.html"><span><span class="dir">Next · 5</span><span class="ttl">Polymorphism</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#what-is-inheritance">What is inheritance?</a><a class="lvl3" href="#creating-subclasses-the-vehicle-car-example">Creating subclasses: the vehicle/car example</a><a class="lvl3" href="#access-modifiers-under-inheritance">Access modifiers under inheritance</a><a class="lvl3" href="#types-of-inheritance-in-java">Types of inheritance in Java</a><a class="lvl3" href="#overriding-instance-methods">Overriding instance methods</a><a class="lvl3" href="#hiding-static-methods-and-fields">Hiding static methods and fields</a><a class="lvl3" href="#this-vs-super-in-subclasses">this vs super in subclasses</a><a class="lvl3" href="#constructors-in-subclasses">Constructors in subclasses</a><a class="lvl3" href="#the-final-keyword">The final keyword</a><a class="lvl3" href="#casting-objects-and-determining-type">Casting objects &amp; determining type</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 8Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 4 Quiz: Inheritance</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 4 Quiz: Inheritance" data-storage="notequiz:oop:04-inheritance"><header class="quiz-head"><div><h3>Topic 4 Quiz: Inheritance</h3><p class="q-count">8 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. Which keyword creates a subclass in Java?</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4a&quot; value=&quot;0&quot;&gt;implements</span></label>', '<label class="q-opt" data-q="0" data-o="1"><input type="radio" name="q0" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4a&quot; value=&quot;1&quot;&gt;inherits</span></label>', '<label class="q-opt" data-q="0" data-o="2" data-answer="1"><input type="radio" name="q0" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4a&quot; value=&quot;2&quot;&gt;extends</span></label>', '<label class="q-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4a&quot; value=&quot;3&quot;&gt;super</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">class Car extends Vehicle { }, implements is for interfaces.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. Which type of inheritance is NOT supported for classes in Java?</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0"><input type="radio" name="q1" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4b&quot; value=&quot;0&quot;&gt;Single</span></label>', '<label class="q-opt" data-q="1" data-o="1" data-answer="1"><input type="radio" name="q1" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4b&quot; value=&quot;1&quot;&gt;Multiple</span></label>', '<label class="q-opt" data-q="1" data-o="2"><input type="radio" name="q1" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4b&quot; value=&quot;2&quot;&gt;Multilevel</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4b&quot; value=&quot;3&quot;&gt;Hierarchical</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Multiple inheritance of classes is not allowed due to the diamond problem, interfaces provide the workaround.</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. An overriding method's access modifier…</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0"><input type="radio" name="q2" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4c&quot; value=&quot;0&quot;&gt;Must stay exactly the same</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4c&quot; value=&quot;1&quot;&gt;Can allow less access</span></label>', '<label class="q-opt" data-q="2" data-o="2"><input type="radio" name="q2" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4c&quot; value=&quot;2&quot;&gt;Must always be private</span></label>', '<label class="q-opt" data-q="2" data-o="3" data-answer="1"><input type="radio" name="q2" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4c&quot; value=&quot;3&quot;&gt;Can allow more, but not less, access</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">protected → public is fine; protected → private is a compile error.</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. A subclass static method with the same signature as a superclass static method…</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0" data-answer="1"><input type="radio" name="q3" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4d&quot; value=&quot;0&quot;&gt;Hides the superclass method</span></label>', '<label class="q-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4d&quot; value=&quot;1&quot;&gt;Overrides the superclass method</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4d&quot; value=&quot;2&quot;&gt;Causes a runtime exception</span></label>', '<label class="q-opt" data-q="3" data-o="3"><input type="radio" name="q3" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4d&quot; value=&quot;3&quot;&gt;Is automatically deleted</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Static methods are hidden, not overridden; they bind at compile time.</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. The super() call in a constructor must be…</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4e&quot; value=&quot;0&quot;&gt;The last statement</span></label>', '<label class="q-opt" data-q="4" data-o="1"><input type="radio" name="q4" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4e&quot; value=&quot;1&quot;&gt;Inside the main method</span></label>', '<label class="q-opt" data-q="4" data-o="2" data-answer="1"><input type="radio" name="q4" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4e&quot; value=&quot;2&quot;&gt;The very first statement</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4e&quot; value=&quot;3&quot;&gt;Followed by this()</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">super() must be first; and a constructor can't have both super() and this().</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. In the constructor chain started by new B(), which constructor body finishes executing LAST?</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0"><input type="radio" name="q5" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4f&quot; value=&quot;0&quot;&gt;Object&#x27;s constructor</span></label>', '<label class="q-opt" data-q="5" data-o="1" data-answer="1"><input type="radio" name="q5" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4f&quot; value=&quot;1&quot;&gt;The original subclass constructor (B&#x27;s)</span></label>', '<label class="q-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4f&quot; value=&quot;2&quot;&gt;The direct superclass constructor</span></label>', '<label class="q-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4f&quot; value=&quot;3&quot;&gt;They all finish simultaneously</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">The chain runs superclass→...→Object first; the subclass constructor body finishes executing last.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. A final class…</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4g&quot; value=&quot;0&quot;&gt;Cannot be instantiated</span></label>', '<label class="q-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4g&quot; value=&quot;1&quot;&gt;Has only abstract methods</span></label>', '<label class="q-opt" data-q="6" data-o="2"><input type="radio" name="q6" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4g&quot; value=&quot;2&quot;&gt;Must extend Object explicitly</span></label>', '<label class="q-opt" data-q="6" data-o="3" data-answer="1"><input type="radio" name="q6" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4g&quot; value=&quot;3&quot;&gt;Cannot be used as a base class (cannot be extended)</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">final class = no subclasses; all its methods are considered final as well.</div></div></div><div class="quiz-q" data-question="7"><div class="prompt prose-book">8. Vehicle v = new Car(); is an example of…</div><div class="quiz-opts">['<label class="q-opt" data-q="7" data-o="0" data-answer="1"><input type="radio" name="q7" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4h&quot; value=&quot;0&quot;&gt;Implicit upcasting (subclass to superclass)</span></label>', '<label class="q-opt" data-q="7" data-o="1"><input type="radio" name="q7" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4h&quot; value=&quot;1&quot;&gt;Explicit downcasting</span></label>', '<label class="q-opt" data-q="7" data-o="2"><input type="radio" name="q7" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4h&quot; value=&quot;2&quot;&gt;Method hiding</span></label>', '<label class="q-opt" data-q="7" data-o="3"><input type="radio" name="q7" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q4h&quot; value=&quot;3&quot;&gt;Field shadowing</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Upcasting (subclass→superclass reference) is implicit; downcasting needs an explicit (Car) cast.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

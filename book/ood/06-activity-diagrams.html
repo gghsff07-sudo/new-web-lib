@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Week 6 · Activity Diagrams">
+<meta name="color-scheme" content="light dark">
+<title>Activity diagrams · ICT2152 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2152</p><a class="bn-title" href="index.html">Object oriented analysis &amp; design</a><p class="bn-count" data-progress="ood">0 of 10 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="ood" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-ooad-basic-concepts.html"><span class="n">1</span><span class="t">OOAD basic concepts</span></a><a class="ch-link" href="02-object-oriented-languages.html"><span class="n">2</span><span class="t">Object-Oriented languages</span></a><a class="ch-link" href="03-modelling-concepts-and-uml.html"><span class="n">3</span><span class="t">Modelling concepts &amp; UML</span></a><a class="ch-link" href="04-use-case-modeling.html"><span class="n">4</span><span class="t">Use case modeling</span></a><a class="ch-link" href="05-use-case-diagrams.html"><span class="n">5</span><span class="t">Use case diagrams</span></a><a class="ch-link current" href="06-activity-diagrams.html"><span class="n">6</span><span class="t">Activity diagrams</span></a><a class="ch-link" href="07-class-diagrams.html"><span class="n">7</span><span class="t">Class diagrams</span></a><a class="ch-link" href="08-interaction-diagrams-sequence-and-communication.html"><span class="n">8</span><span class="t">Interaction diagrams: sequence &amp; communication</span></a><a class="ch-link" href="09-master-cheat-sheet.html"><span class="n">9</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="10-final-practice-exam.html"><span class="n">10</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2152</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2152</p><a class="bn-title" href="index.html">Object oriented analysis &amp; design</a><p class="bn-count" data-progress="ood">0 of 10 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="ood" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-ooad-basic-concepts.html"><span class="n">1</span><span class="t">OOAD basic concepts</span></a><a class="ch-link" href="02-object-oriented-languages.html"><span class="n">2</span><span class="t">Object-Oriented languages</span></a><a class="ch-link" href="03-modelling-concepts-and-uml.html"><span class="n">3</span><span class="t">Modelling concepts &amp; UML</span></a><a class="ch-link" href="04-use-case-modeling.html"><span class="n">4</span><span class="t">Use case modeling</span></a><a class="ch-link" href="05-use-case-diagrams.html"><span class="n">5</span><span class="t">Use case diagrams</span></a><a class="ch-link current" href="06-activity-diagrams.html"><span class="n">6</span><span class="t">Activity diagrams</span></a><a class="ch-link" href="07-class-diagrams.html"><span class="n">7</span><span class="t">Class diagrams</span></a><a class="ch-link" href="08-interaction-diagrams-sequence-and-communication.html"><span class="n">8</span><span class="t">Interaction diagrams: sequence &amp; communication</span></a><a class="ch-link" href="09-master-cheat-sheet.html"><span class="n">9</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="10-final-practice-exam.html"><span class="n">10</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2152</a><span>/</span>
+        <span>Chapter 6</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">6</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~7 min read</span>
+      </div>
+      <h1 class="chapter-title">Activity diagrams</h1>
+      <p class="chapter-subtitle">Week 6 · Activity Diagrams</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="ood" data-chapter="06-activity-diagrams" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="6-1-introduction">6.1 introduction</h3>
+<p class="prose-book">Activity diagrams are <b>"OO flowcharts"</b>: they can show both <b>data flow and control flow</b>, and allow us to model a process as a collection of <b>activities</b> and <b>transitions</b> between those activities. They are particularly useful for <b>process modeling, behavior visualization, requirement analysis, process improvement, and communication among stakeholders</b>. The main purpose of an activity diagram is to model the flow of activities and actions within a system or process. They can also illustrate how actions are distributed across actors or components using <b>swimlanes</b>.</p>
+<h3 class="h-section" id="6-2-elements-of-an-activity-diagram">6.2 elements of an activity diagram</h3>
+<ul class="blk-list unordered"><li><b>Action nodes</b>: represent executable steps.</li><li><b>Control nodes</b>: manage the flow of execution:
+      <ul>
+        <li>Initial and final nodes (final nodes have two varieties: <b>activity final</b> and <b>flow final</b>)</li>
+        <li><b>Decision and merge</b> nodes</li>
+        <li><b>Fork and join</b> nodes</li>
+      </ul></li><li><b>Object nodes</b>: represent objects or data used within the activity.</li></ul>
+<p class="prose-book">An <b>activity</b> represents a behavior composed of one or more actions, a network of <b>nodes</b> connected by <b>edges</b>. Every activity begins with an <b>initial node</b> and ends with a <b>final node</b>.</p>
+<h3 class="h-section" id="6-3-actions">6.3 actions</h3>
+<p class="prose-book"><b>Actions</b> are the fundamental units of behavior in an activity diagram. They are represented as <b>rounded rectangles</b>, and the label may be written in plain English or pseudo-code. When written in English, the label should be a <b>verb or verb phrase</b>, since actions denote something being performed. Actions have three key properties:</p>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Formula reference cards"><div class="fgrid">
+    <div class="fcard"><div class="f-t">Atomic</div><div class="f-b">An action is not decomposed within the activity; it is treated as a single step.</div></div>
+    <div class="fcard"><div class="f-t">Uninterruptible</div><div class="f-b">Once an action begins execution, it runs to completion.</div></div>
+    <div class="fcard"><div class="f-t">Instantaneous</div><div class="f-b">An action is assumed to take negligible time relative to the overall activity.</div></div>
+  </div></div></div></figure>
+<p class="prose-book"><b>Action flows</b> (also called <b>edges</b> or <b>paths</b>) illustrate the transitions from one action state to another.</p>
+<h3 class="h-section" id="6-4-starting-and-stopping">6.4 starting and stopping</h3>
+<ul class="blk-list unordered"><li><b>Initial node</b>: the starting point of an activity: a <b>solid filled circle</b>.</li><li><b>Activity final node</b>: termination of the <b>entire activity</b>: a bull's-eye symbol (filled circle inside an outer circle).</li><li><b>Flow final node</b>: a circle containing an <b>X</b>. It terminates <b>only the specific flow</b> reaching it, without ending the entire activity.</li></ul>
+<h3 class="h-section" id="6-5-decision-and-merge-nodes">6.5 decision and merge nodes</h3>
+<p class="prose-book">Decision and merge nodes are represented by a <b>diamond</b> shape and control <b>alternative flows</b> within an activity:</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Node</th><th scope="col">Flows</th><th scope="col">Behavior</th></tr></thead><tbody><tr><td><b>Decision node</b></td><td><b>One incoming, multiple outgoing</b></td><td>Each outgoing flow is guarded by a <b>condition (guard)</b>, e.g. <code>[is junk]</code>. Only <b>one path is selected</b> at runtime.</td></tr><tr><td><b>Merge node</b></td><td><b>Multiple incoming, one outgoing</b></td><td>Combines alternative paths <b>without synchronization</b>: any one incoming flow can continue execution.</td></tr></tbody></table></div></div>
+<h3 class="h-section" id="6-6-fork-and-join-nodes-concurrency">6.6 fork and join nodes: concurrency</h3>
+<p class="prose-book">Activity diagrams support modeling of <b>concurrent flows</b> of execution, activities that can proceed <b>in parallel</b>. A <b>fork node</b> splits one flow into multiple concurrent flows; a <b>join node</b> synchronizes concurrent flows back into a single flow. Fork and join are analogous to decision and merge respectively. <b>the critical difference is concurrency</b>:</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Decision / Merge</th><th scope="col">Fork / Join</th></tr></thead><tbody><tr><td><b>Fork: flows out</b></td><td>Decision has one flow in and multiple flows out, but <b>selects a single</b> outbound flow</td><td>Fork has one flow in and multiple flows out, and <b>ALL outbound flows occur concurrently</b></td></tr><tr><td><b>Join: flows in</b></td><td>Merge: <b>any one</b> incoming flow can continue</td><td>Join: <b>ALL incoming flows must be completed</b> before the outbound flow begins</td></tr><tr><td><b>Guards?</b></td><td>Yes: outgoing flows carry guard conditions</td><td>No: all branches simply run in parallel</td></tr></tbody></table></div></div>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Exam classic: decision vs fork</p><div class="prose-book">Both have one incoming and multiple outgoing flows. A <b>decision</b> chooses <b>ONE</b> path (guarded alternatives); a <b>fork</b> starts <b>ALL</b> paths <b>concurrently</b>. Similarly, merge accepts any one incoming flow; join <b>waits for every</b> incoming flow to finish.</div></aside>
+<h3 class="h-section" id="6-7-notation-reference">6.7 notation reference</h3>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Activity diagram notation reference"><svg viewBox="0.0 0.0 700.0 300.0" role="img" aria-label="Activity diagram notation reference">
+      <!-- initial -->
+      <circle cx="70" cy="46" r="11" fill="var(--text)"></circle>
+      <text x="70" y="80" text-anchor="middle" class="uml-text" font-weight="700">Initial node</text>
+      <text x="70" y="94" text-anchor="middle" class="uml-muted">start of activity</text>
+      <!-- activity final -->
+      <circle cx="70" cy="146" r="16" class="uml-stroke" stroke-width="2" fill="none"></circle>
+      <circle cx="70" cy="146" r="9" fill="var(--text)"></circle>
+      <text x="70" y="186" text-anchor="middle" class="uml-text" font-weight="700">Activity final</text>
+      <text x="70" y="200" text-anchor="middle" class="uml-muted">ends entire activity</text>
+      <!-- flow final -->
+      <circle cx="70" cy="246" r="14" class="uml-stroke" stroke-width="2" fill="none"></circle>
+      <line x1="60" y1="236" x2="80" y2="256" class="uml-stroke" stroke-width="2"></line>
+      <line x1="80" y1="236" x2="60" y2="256" class="uml-stroke" stroke-width="2"></line>
+      <text x="70" y="278" text-anchor="middle" class="uml-text" font-weight="700">Flow final</text>
+      <!-- action -->
+      <rect x="165" y="28" width="120" height="38" rx="17" class="uml-soft uml-stroke" stroke-width="1.8"></rect>
+      <text x="225" y="52" text-anchor="middle" class="uml-text">Action</text>
+      <text x="225" y="84" text-anchor="middle" class="uml-text" font-weight="700">Action node</text>
+      <text x="225" y="98" text-anchor="middle" class="uml-muted">rounded rectangle, verb phrase</text>
+      <!-- decision/merge -->
+      <polygon points="225,130 260,158 225,186 190,158" class="uml-fill uml-stroke" stroke-width="1.8"></polygon>
+      <text x="225" y="212" text-anchor="middle" class="uml-text" font-weight="700">Decision / Merge</text>
+      <text x="225" y="226" text-anchor="middle" class="uml-muted">guards [like this]</text>
+      <!-- fork/join -->
+      <rect x="200" y="248" width="50" height="10" rx="4" fill="var(--text)"></rect>
+      <text x="225" y="282" text-anchor="middle" class="uml-text" font-weight="700">Fork / Join</text>
+      <!-- object node -->
+      <rect x="340" y="28" width="110" height="38" class="uml-fill uml-stroke" stroke-width="1.8"></rect>
+      <text x="395" y="52" text-anchor="middle" class="uml-text">Order</text>
+      <text x="395" y="84" text-anchor="middle" class="uml-text" font-weight="700">Object node</text>
+      <text x="395" y="98" text-anchor="middle" class="uml-muted">data, with [state] below</text>
+      <!-- swimlane -->
+      <rect x="345" y="124" width="100" height="110" rx="6" class="uml-fill uml-stroke" stroke-width="1.4" stroke-dasharray="0"></rect>
+      <line x1="345" y1="124" x2="445" y2="124" class="uml-stroke" stroke-width="2"></line>
+      <text x="395" y="140" text-anchor="middle" class="uml-text" font-weight="700">Actor</text>
+      <rect x="357" y="152" width="76" height="26" rx="12" class="uml-soft uml-stroke" stroke-width="1.4"></rect>
+      <text x="395" y="169" text-anchor="middle" class="uml-muted">action</text>
+      <text x="395" y="252" text-anchor="middle" class="uml-text" font-weight="700">Swimlane / partition</text>
+      <!-- example flow with guard -->
+      <circle cx="540" cy="36" r="9" fill="var(--text)"></circle>
+      <line x1="540" y1="45" x2="540" y2="62" class="uml-line"></line>
+      <rect x="490" y="62" width="100" height="30" rx="14" class="uml-soft uml-stroke" stroke-width="1.6"></rect>
+      <text x="540" y="81" text-anchor="middle" class="uml-text" font-size="11">Get mail</text>
+      <line x1="540" y1="92" x2="540" y2="112" class="uml-line"></line>
+      <polygon points="540,124 566,142 540,160 514,142" class="uml-fill uml-stroke" stroke-width="1.6"></polygon>
+      <line x1="514" y1="142" x2="480" y2="142" class="uml-line"></line>
+      <line x1="566" y1="142" x2="600" y2="142" class="uml-line"></line>
+      <text x="500" y="134" text-anchor="end" class="uml-muted">[is junk]</text>
+      <text x="580" y="134" class="uml-muted">[not junk]</text>
+      <rect x="430" y="152" width="94" height="28" rx="13" class="uml-soft uml-stroke" stroke-width="1.4"></rect>
+      <text x="477" y="170" text-anchor="middle" class="uml-text" font-size="11">Bin mail</text>
+      <rect x="576" y="152" width="94" height="28" rx="13" class="uml-soft uml-stroke" stroke-width="1.4"></rect>
+      <text x="623" y="170" text-anchor="middle" class="uml-text" font-size="11">Open mail</text>
+      <line x1="477" y1="180" x2="477" y2="196" class="uml-line"></line>
+      <line x1="623" y1="180" x2="623" y2="196" class="uml-line"></line>
+      <circle cx="477" cy="205" r="11" class="uml-stroke" stroke-width="2" fill="none"></circle>
+      <circle cx="477" cy="205" r="6" fill="var(--text)"></circle>
+      <circle cx="623" cy="205" r="11" class="uml-stroke" stroke-width="2" fill="none"></circle>
+      <circle cx="623" cy="205" r="6" fill="var(--text)"></circle>
+      <text x="550" y="240" text-anchor="middle" class="uml-text" font-weight="700">Worked mini-flow with a guard</text>
+      <text x="550" y="254" text-anchor="middle" class="uml-muted">(Exercise 2: junk mail decision)</text>
+    </svg></div></div><figcaption class="fig-cap">Activity diagram notation: initial, finals, action, decision/merge, fork/join, object node, swimlane</figcaption></figure>
+<h3 class="h-section" id="6-8-swimlanes-partitions">6.8 swimlanes (partitions)</h3>
+<p class="prose-book">Elements in an activity diagram can be organized using <b>partitions (swimlanes)</b>. A partition indicates <b>responsibility for performing actions</b> within the activity. Depending on the kind of modeling:</p>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Modeling context</th><th scope="col">Partitions may represent</th></tr></thead><tbody><tr><td><b>Business model</b></td><td>Business units: departments or divisions, business actors or roles, organizations</td></tr><tr><td><b>System modeling</b></td><td>Systems, subsystems, external systems</td></tr><tr><td><b>Application modeling</b></td><td>Objects, components, logical entities within the application</td></tr></tbody></table></div></div>
+<h4 class="h-subsection" id="lecture-example-airport-check-in">Lecture example: airport check-in</h4>
+<ul class="blk-list unordered"><li><b>Swimlane: Passenger</b>: showing ticket at check-in counter, checking luggage, paying fee (user/actor behaviors).</li><li><b>Swimlane: Passenger Services</b>: verifying ticket, referring passenger to customer services, accepting luggage, issuing boarding pass (service/system responsibilities).</li></ul>
+<h3 class="h-section" id="6-9-object-flow">6.9 object flow</h3>
+<p class="prose-book"><b>Object flow</b> refers to the creation and modification of <b>objects</b> by activities. An object flow arrow from:</p>
+<ul class="blk-list unordered"><li><b>action → object</b>: the action <b>produces, creates or updates</b> the object;</li><li><b>object → action</b>: the action <b>uses, reads or requires</b> the object.</li></ul>
+<p class="prose-book">Show only the <b>important</b> objects on an object flow. You can show the object's state by writing the state name in <b>square brackets</b> below the object's name, e.g. <code>Order [filled]</code>.</p>
+<h3 class="h-section" id="6-10-worked-examples">6.10 worked examples</h3>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Exercise 1: posting a letter</h4></header><div class="example-body prose-book"><p>Draw the activity diagram for posting a letter using the actions: <i>Write letter, Address letter, Post letter</i>.</p></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p>A simple linear sequence: <b>● → Write letter → Address letter → Post letter → ◎</b>, initial node, three action nodes in sequence (each action is atomic and runs to completion), then the activity final node.</p></div></details></section>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Exercise 2: handling mail</h4></header><div class="example-body prose-book"><p>The activity starts with "Get mail". If the mail is junk mail ([is junk] is true), go into "Bin mail", then stop. Otherwise, go into "Open mail", then stop.</p></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p><b>● → Get mail → ◇ (decision)</b> with two guarded outgoing flows: <b>[is junk] → Bin mail → ◎</b> and <b>[not junk] → Open mail → ◎</b>. The two final nodes can be merged into one activity final via a merge node. (See the mini-flow drawn in the notation reference above.)</p></div></details></section>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Exercise 3: creating a document</h4></header><div class="example-body prose-book"><p><i>Open the word processing package → create a file → save under a unique name → type the document. If graphics are necessary, open the graphics package, create graphics and paste them into the document. If a spreadsheet is necessary, open the spreadsheet package, create the spreadsheet and paste it. Save the file → print a hard copy → exit.</i></p></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><ol>
+        <li>● → <b>Open word processor</b> → <b>Create file</b> → <b>Save file under unique name</b> → <b>Type document</b>.</li>
+        <li>After typing, a <b>decision</b>: <b>[graphics necessary]</b> → Open graphics package → Create graphics → Paste into document; <b>[not necessary]</b> → skip to next decision.</li>
+        <li>A second <b>decision</b>: <b>[spreadsheet necessary]</b> → Open spreadsheet package → Create spreadsheet → Paste into document; <b>[not necessary]</b> → continue.</li>
+        <li>Both optional branches <b>merge</b> back into the main flow: <b>Save file</b> → <b>Print hard copy</b> → <b>Exit word processor</b> → ◎.</li>
+      </ol>
+      <p>Key idea: optional steps are modeled with decision + merge, NOT with fork/join (only one option is taken, the two options never run concurrently).</p></div></details></section>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Exercise 4: order processing (with concurrency)</h4></header><div class="example-body prose-book"><p><i>The requested order is the input to receiving the order. If the order is accepted, all required information is filled in, the invoice is sent and the payment is accepted. When the payment is accepted, the order is shipped. This business flow allows order shipment during the sending of the invoice and confirmation of payment. Finally, the order is closed.</i></p></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p>"Shipment during sending the invoice and confirmation of payment" is the signal for <b>concurrent flows</b>, use <b>fork and join</b>:</p>
+      <ol>
+        <li>● → <b>Receive order</b> (the object <code>Order [requested]</code> flows in).</li>
+        <li><b>Decision [accepted]</b>: if accepted → <b>Fill in all required information</b>; if rejected → end.</li>
+        <li><b>FORK</b> into two concurrent flows: (a) <b>Send invoice</b>; (b) <b>Confirm payment</b> → <b>Ship order</b>.</li>
+        <li><b>JOIN</b> after "Send invoice" and "Ship order" complete → <b>Close order</b> → ◎.</li>
+      </ol></div></details></section>
+<figure class="fig-block"><div class="fig-scroll"><div class="fig-embed" role="img" aria-label="Order processing activity diagram with fork and join"><svg viewBox="-2.0 0.0 642.0 352.0" role="img" aria-label="Order processing activity diagram with fork and join">
+      <circle cx="80" cy="30" r="10" fill="var(--text)"></circle>
+      <line x1="80" y1="40" x2="80" y2="62" class="uml-line"></line>
+      <rect x="22" y="62" width="116" height="34" rx="16" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="80" y="84" text-anchor="middle" class="uml-text" font-size="11.5">Receive order</text>
+      <line x1="80" y1="96" x2="80" y2="120" class="uml-line"></line>
+      <polygon points="80,132 108,150 80,168 52,150" class="uml-fill uml-stroke" stroke-width="1.7"></polygon>
+      <text x="90" y="184" class="uml-muted">[accepted]</text>
+      <text x="6" y="140" class="uml-muted">[rejected]</text>
+      <line x1="52" y1="150" x2="28" y2="150" class="uml-line"></line>
+      <circle cx="22" cy="150" r="7" class="uml-stroke" stroke-width="1.6" fill="none"></circle>
+      <line x1="22" y1="143" x2="22" y2="157" class="uml-stroke" stroke-width="1.6"></line>
+      <line x1="16" y1="143" x2="28" y2="157" class="uml-stroke" stroke-width="1.6"></line>
+      <line x1="80" y1="168" x2="80" y2="188" class="uml-line"></line>
+      <rect x="14" y="188" width="132" height="34" rx="16" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="80" y="210" text-anchor="middle" class="uml-text" font-size="11.5">Fill in information</text>
+      <line x1="80" y1="222" x2="80" y2="242" class="uml-line"></line>
+      <!-- fork -->
+      <rect x="55" y="242" width="50" height="9" rx="4" fill="var(--text)"></rect>
+      <text x="80" y="266" text-anchor="middle" class="uml-muted">fork (concurrent)</text>
+      <line x1="80" y1="251" x2="80" y2="278" class="uml-line"></line>
+      <line x1="62" y1="278" x2="240" y2="278" class="uml-line"></line>
+      <line x1="62" y1="278" x2="62" y2="292" class="uml-line"></line>
+      <line x1="240" y1="278" x2="240" y2="292" class="uml-line"></line>
+      <rect x="8" y="292" width="108" height="32" rx="15" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="62" y="313" text-anchor="middle" class="uml-text" font-size="11.5">Send invoice</text>
+      <rect x="184" y="292" width="112" height="32" rx="15" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="240" y="313" text-anchor="middle" class="uml-text" font-size="11.5">Confirm payment</text>
+      <!-- right column -->
+      <line x1="240" y1="324" x2="240" y2="344" class="uml-line" style="display:none"></line>
+      <rect x="330" y="60" width="120" height="34" rx="16" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="390" y="82" text-anchor="middle" class="uml-text" font-size="11.5">Ship order</text>
+      <line x1="296" y1="308" x2="330" y2="308" class="uml-line"></line>
+      <line x1="330" y1="308" x2="330" y2="94" class="uml-line"></line>
+      <line x1="330" y1="94" x2="330" y2="77" class="uml-line"></line>
+      <!-- join -->
+      <rect x="470" y="146" width="50" height="9" rx="4" fill="var(--text)"></rect>
+      <text x="495" y="132" text-anchor="middle" class="uml-muted">join</text>
+      <line x1="450" y1="77" x2="495" y2="77" class="uml-line"></line>
+      <line x1="495" y1="77" x2="495" y2="146" class="uml-line"></line>
+      <line x1="116" y1="308" x2="200" y2="308" class="uml-line" style="display:none"></line>
+      <line x1="116" y1="308" x2="128" y2="308" class="uml-line"></line>
+      <line x1="128" y1="308" x2="128" y2="330" class="uml-line" style="display:none"></line>
+      <!-- send invoice to join -->
+      <line x1="116" y1="308" x2="128" y2="308" class="uml-line"></line>
+      <path d="M 128 308 L 128 352 L 445 352 L 445 150 L 470 150" class="uml-line"></path>
+      <line x1="495" y1="155" x2="495" y2="180" class="uml-line"></line>
+      <rect x="438" y="180" width="114" height="34" rx="16" class="uml-soft uml-stroke" stroke-width="1.7"></rect>
+      <text x="495" y="202" text-anchor="middle" class="uml-text" font-size="11.5">Close order</text>
+      <line x1="495" y1="214" x2="495" y2="238" class="uml-line"></line>
+      <circle cx="495" cy="248" r="13" class="uml-stroke" stroke-width="2" fill="none"></circle>
+      <circle cx="495" cy="248" r="7" fill="var(--text)"></circle>
+      <!-- object node -->
+      <rect x="348" y="14" width="86" height="30" class="uml-fill uml-stroke" stroke-width="1.6"></rect>
+      <text x="391" y="34" text-anchor="middle" class="uml-text" font-size="11">Order</text>
+      <line x1="391" y1="44" x2="391" y2="60" class="uml-line uml-dashed"></line>
+      <text x="572" y="24" class="uml-muted">object node</text>
+      <text x="572" y="37" class="uml-muted">(data flow)</text>
+    </svg></div></div><figcaption class="fig-cap">Order processing with concurrency: the fork starts &quot;Send invoice&quot; and &quot;Confirm payment → Ship order&quot; in parallel; the join waits for both before &quot;Close order&quot;</figcaption></figure>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Exercise 5: company client engagement (with swimlanes)</h4></header><div class="example-body prose-book"><p><i>A company follows a structured process when engaging prospective clients. A sales person contacts a client to schedule an appointment. For onsite meetings, a corporate technician prepares the meeting facilities; for offsite meetings, a consultant prepares the required equipment. After preparation, the consultant meets the client. Then the sales person sends a follow-up letter. If the client provides a statement of the problem, the consultant creates and sends a proposal; otherwise the process ends.</i></p></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><ol>
+        <li><b>Swimlanes:</b> Sales Person, Corporate Technician, Consultant (the client is an <i>external participant</i>; it does not perform modeled actions, it only triggers conditions such as "provides statement of problem").</li>
+        <li>● → <i>Sales Person:</i> Contact client to schedule appointment.</li>
+        <li><b>Decision [onsite]</b> → <i>Corporate Technician:</i> Prepare meeting facilities. <b>[offsite]</b> → <i>Consultant:</i> Prepare required equipment. (These are alternatives: decision + merge, <b>not</b> a fork, because the meeting is either onsite or offsite, never both.)</li>
+        <li><b>Merge</b> → <i>Consultant:</i> Meet with client.</li>
+        <li><i>Sales Person:</i> Send follow-up letter.</li>
+        <li><b>Decision [problem statement provided]</b> → <i>Consultant:</i> Create proposal → Send proposal to client → ◎. <b>[not provided]</b> → ◎ (process ends).</li>
+      </ol></div></details></section>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 6 Quiz: Activity Diagrams</span><span class="qt-count">Optional · 7 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="05-use-case-diagrams.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 5</span><span class="ttl">Use case diagrams</span></span></a><a class="pn-link next" href="07-class-diagrams.html"><span><span class="dir">Next · 7</span><span class="ttl">Class diagrams</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#6-1-introduction">6.1 introduction</a><a class="lvl3" href="#6-2-elements-of-an-activity-diagram">6.2 elements of an activity diagram</a><a class="lvl3" href="#6-3-actions">6.3 actions</a><a class="lvl3" href="#6-4-starting-and-stopping">6.4 starting and stopping</a><a class="lvl3" href="#6-5-decision-and-merge-nodes">6.5 decision and merge nodes</a><a class="lvl3" href="#6-6-fork-and-join-nodes-concurrency">6.6 fork and join nodes: concurrency</a><a class="lvl3" href="#6-7-notation-reference">6.7 notation reference</a><a class="lvl3" href="#6-8-swimlanes-partitions">6.8 swimlanes (partitions)</a><a class="lvl4" href="#lecture-example-airport-check-in">Lecture example: airport check-in</a><a class="lvl3" href="#6-9-object-flow">6.9 object flow</a><a class="lvl3" href="#6-10-worked-examples">6.10 worked examples</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 7Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 6 Quiz: Activity Diagrams</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 6 Quiz: Activity Diagrams" data-storage="notequiz:ood:06-activity-diagrams"><header class="quiz-head"><div><h3>Topic 6 Quiz: Activity Diagrams</h3><p class="q-count">7 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. Activity diagrams are best described as:</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">Database schema maps</span></label>', '<label class="q-opt" data-q="0" data-o="1"><input type="radio" name="q0" value="1"><span class="opt-text">Class hierarchies</span></label>', '<label class="q-opt" data-q="0" data-o="2" data-answer="1"><input type="radio" name="q0" value="2"><span class="opt-text">&quot;OO flowcharts&quot; that model a process as activities and transitions</span></label>', '<label class="q-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"><span class="opt-text">Timelines of object lifetimes</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Activity diagrams are "OO flowcharts" showing data flow and control flow, a process modeled as a collection of activities and transitions between them.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. Which node terminates only one specific flow, leaving the rest of the activity running?</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0"><input type="radio" name="q1" value="0"><span class="opt-text">Activity final node</span></label>', '<label class="q-opt" data-q="1" data-o="1" data-answer="1"><input type="radio" name="q1" value="1"><span class="opt-text">Flow final node (circle with X)</span></label>', '<label class="q-opt" data-q="1" data-o="2"><input type="radio" name="q1" value="2"><span class="opt-text">Join node</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">Initial node</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Flow final terminates only the specific flow reaching it. The activity final (bull's-eye) terminates the ENTIRE activity.</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. A decision node's outgoing flows are distinguished by:</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0"><input type="radio" name="q2" value="0"><span class="opt-text">Sequence numbers like 2.1</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">Activation bars</span></label>', '<label class="q-opt" data-q="2" data-o="2"><input type="radio" name="q2" value="2"><span class="opt-text">Nothing: all paths run in parallel</span></label>', '<label class="q-opt" data-q="2" data-o="3" data-answer="1"><input type="radio" name="q2" value="3"><span class="opt-text">Guard conditions in square brackets, e.g. [is junk]</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">A decision node has one incoming flow and multiple outgoing flows, each guarded by a condition; only one path is selected at runtime.</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. What is the critical difference between a fork and a decision node?</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0" data-answer="1"><input type="radio" name="q3" value="0"><span class="opt-text">A decision selects one outbound flow; a fork starts ALL outbound flows concurrently</span></label>', '<label class="q-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"><span class="opt-text">A decision starts all flows; a fork selects one</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">They are identical, only the shape differs</span></label>', '<label class="q-opt" data-q="3" data-o="3"><input type="radio" name="q3" value="3"><span class="opt-text">Forks use guards; decisions do not</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Both have one flow in and multiple out, but a decision selects a single guarded path, while a fork results in multiple outbound flows occurring concurrently.</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. A join node lets the outbound flow begin when:</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">Any one incoming flow arrives</span></label>', '<label class="q-opt" data-q="4" data-o="1"><input type="radio" name="q4" value="1"><span class="opt-text">The first guard evaluates to true</span></label>', '<label class="q-opt" data-q="4" data-o="2" data-answer="1"><input type="radio" name="q4" value="2"><span class="opt-text">ALL incoming flows have completed</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">Immediately, regardless of incoming flows</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Join synchronizes concurrent flows: all incoming flows must complete before the outbound flow begins. (Merge, by contrast, lets any one incoming flow continue.)</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. Swimlanes (partitions) in an activity diagram indicate:</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0"><input type="radio" name="q5" value="0"><span class="opt-text">The order of messages</span></label>', '<label class="q-opt" data-q="5" data-o="1" data-answer="1"><input type="radio" name="q5" value="1"><span class="opt-text">Responsibility for performing actions (actors, roles, systems or components)</span></label>', '<label class="q-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"><span class="opt-text">Object states</span></label>', '<label class="q-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"><span class="opt-text">Database tables</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Partitions/swimlanes indicate responsibility: business units/actors in business models, systems/subsystems in system models, objects/components in application models.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. An object flow arrow from an <b>action to an object</b> means:</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"><span class="opt-text">The action uses or reads the object</span></label>', '<label class="q-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"><span class="opt-text">The object controls the action</span></label>', '<label class="q-opt" data-q="6" data-o="2"><input type="radio" name="q6" value="2"><span class="opt-text">The object is destroyed</span></label>', '<label class="q-opt" data-q="6" data-o="3" data-answer="1"><input type="radio" name="q6" value="3"><span class="opt-text">The action produces, creates or updates the object</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Action → object: the action produces/creates/updates it. Object → action: the action uses/reads/requires it. Object state can be shown as [state] under the name.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

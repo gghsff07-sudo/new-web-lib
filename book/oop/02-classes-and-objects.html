@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 02 (Part 1) · Declarations, fields, methods, access modifiers, constructors">
+<meta name="color-scheme" content="light dark">
+<title>Classes & objects · ICT2122 — Study Hub ’27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M10 22V11l6 4 6-4v11' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/reader.css">
+<script>(function(){try{var t=localStorage.getItem('sh:theme');var a=localStorage.getItem('sh:accent');
+if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+if(!a){a='indigo';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-accent',a);}catch(e){}})();</script>
+
+</head>
+<body class="page">
+<a class="skip-link sr-only" href="#main">Skip to content</a>
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <button type="button" class="iconbtn" data-drawer-open aria-label="Open chapters menu" aria-controls="chapter-drawer"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo">S</span>Study&nbsp;Hub<span class="brand-edition">’27</span></a>
+    <nav class="topbar-links" aria-label="Primary"><a href="../../index.html" class="navlink">Home</a><a href="../../index.html#books" class="navlink active">Books</a><a href="../../quiz/index.html" class="navlink">Quizzes</a><a href="../../flashcards/index.html" class="navlink">Cards</a><a href="../../tools/index.html" class="navlink">Tools</a></nav>
+    <span style="flex:1"></span>
+    <button type="button" class="iconbtn" data-theme-toggle aria-label="Appearance settings" aria-expanded="false"><svg class="ic ic-18 theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ic ic-18 theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+  </div>
+  <div class="read-progress" data-read-progress aria-hidden="true"><div></div></div>
+</header>
+
+<div class="theme-pop" data-theme-pop aria-hidden="true">
+  <h3>Appearance</h3>
+  <div class="row">
+    <button type="button" class="mode-btn" data-mode="light" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button>
+    <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</button>
+  </div>
+  <h3>Accent</h3>
+  <div class="row">
+    <button type="button" class="swatch swatch-indigo" data-accent="indigo" aria-pressed="true" aria-label="Indigo" title="Indigo"></button>
+    <button type="button" class="swatch swatch-emerald" data-accent="emerald" aria-pressed="false" aria-label="Emerald" title="Emerald"></button>
+    <button type="button" class="swatch swatch-amber" data-accent="amber" aria-pressed="false" aria-label="Amber" title="Amber"></button>
+    <button type="button" class="swatch swatch-rose" data-accent="rose" aria-pressed="false" aria-label="Rose" title="Rose"></button>
+    <button type="button" class="swatch swatch-cyan" data-accent="cyan" aria-pressed="false" aria-label="Cyan" title="Cyan"></button>
+  </div>
+</div>
+<aside class="book-sidebar no-print" aria-label="Chapters"><div class="book-nav"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link current" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></aside><div class="drawer" id="chapter-drawer" data-drawer aria-label="Chapters"><div class="drawer-head"><span class="mono-caption">ICT2122</span><button type="button" class="iconbtn" data-drawer-close aria-label="Close chapters"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="book-nav drawer-scroll thin-scroll"><div class="bn-head"><a class="bn-back" href="../index.html">← All books</a><p class="bn-code">ICT2122</p><a class="bn-title" href="index.html">Object oriented programming</a><p class="bn-count" data-progress="oop">0 of 13 read</p><div class="progressbar" role="progressbar" aria-label="Chapters completed"><div data-progress-fill="oop" style="width:0%"></div></div></div><nav class="bn-list thin-scroll" aria-label="Chapters"><a class="ch-link" href="01-introduction-to-oop.html"><span class="n">1</span><span class="t">Introduction to OOP</span></a><a class="ch-link current" href="02-classes-and-objects.html"><span class="n">2</span><span class="t">Classes &amp; objects</span></a><a class="ch-link" href="03-this-static-and-memory.html"><span class="n">3</span><span class="t">this, static &amp; memory</span></a><a class="ch-link" href="04-inheritance.html"><span class="n">4</span><span class="t">Inheritance</span></a><a class="ch-link" href="05-polymorphism.html"><span class="n">5</span><span class="t">Polymorphism</span></a><a class="ch-link" href="06-abstraction.html"><span class="n">6</span><span class="t">Abstraction</span></a><a class="ch-link" href="07-encapsulation.html"><span class="n">7</span><span class="t">Encapsulation</span></a><a class="ch-link" href="08-interfaces.html"><span class="n">8</span><span class="t">Interfaces</span></a><a class="ch-link" href="09-exception-handling.html"><span class="n">9</span><span class="t">Exception handling</span></a><a class="ch-link" href="10-file-handling.html"><span class="n">10</span><span class="t">File handling</span></a><a class="ch-link" href="11-database-connectivity-jdbc.html"><span class="n">11</span><span class="t">Database connectivity (JDBC)</span></a><a class="ch-link" href="12-master-cheat-sheet.html"><span class="n">12</span><span class="t">Master cheat sheet<span class="kind">Revision sheet</span></span></a><a class="ch-link" href="13-final-practice-exam.html"><span class="n">13</span><span class="t">Final practice exam<span class="kind">Practice exam</span></span></a></nav></div></div>
+<div class="scrim" data-scrim></div>
+<div class="with-book-sidebar">
+<main id="main" class="book-layout">
+  <div class="book-with-rail">
+  <article class="min-w-0">
+    <header class="chapter-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Study Hub</a><span>/</span>
+        <a href="index.html">ICT2122</a><span>/</span>
+        <span>Chapter 2</span>
+      </nav>
+      <div class="chapter-meta">
+        <span class="chapter-num">2</span>
+        
+        <span class="meta-soft"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~7 min read</span>
+      </div>
+      <h1 class="chapter-title">Classes &amp; objects</h1>
+      <p class="chapter-subtitle">Lesson 02 (Part 1) · Declarations, fields, methods, access modifiers, constructors</p>
+      <div style="margin-top:1rem">
+        <button type="button" class="mark-complete" data-mark-complete data-book="oop" data-chapter="02-classes-and-objects" aria-pressed="false">Mark as complete</button>
+      </div>
+    </header>
+    <div class="reading-col"><h3 class="h-section" id="the-six-oop-concepts">The six OOP concepts</h3>
+<p class="prose-book">Object-oriented programming simplifies software development and maintenance by providing six core concepts: <b>Object, Class, Inheritance, Polymorphism, Abstraction and Encapsulation</b>. Topics 1–3 cover objects and classes; topics 4–7 cover the remaining four, often called the <b>four pillars of OOP</b>. Keep this list in mind: many exam questions ask you to name or define all six.</p>
+<h3 class="h-section" id="life-cycle-of-an-object">Life cycle of an object</h3>
+<ol class="blk-list ordered"><li>Before an object can be created from a class, <b>the class must be loaded</b>.</li><li>An object is created from a class when you use the <code class="inl">new</code> keyword.</li><li>The object lives its life, providing access to its <b>public methods and fields</b> to whoever needs them.</li><li>When it’s time for the object to die, it is <b>removed from memory</b>, and Java drops its internal reference to it.</li></ol>
+<h3 class="h-section" id="declaring-a-class">Declaring a class</h3>
+<p class="prose-book">All classes must be defined by a <b>class declaration</b>, lines of code that provide the name for the class and the body of the class:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Basic form</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>class ClassName
+{
+    // class body
+}</code></code></pre></div></figure>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Extended form</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>package mypackage;                      // package declaration
+import java.util.*;                     // import statements
+
+[access modifier] class ClassName extends [SuperClass] implements [Interface1, Interface2]
+{
+    Fields            // variables
+    Initializers      // static and instance initializer blocks
+    Constructors      // initialize objects
+    Methods           // behavior
+    other Classes and Interfaces   // nested / inner types
+}</code></code></pre></div></figure>
+<p class="prose-book">The five kinds of members in a class body: <b>fields</b> (variable declarations), <b>initializers</b> (stand-alone blocks run once when the class/object is initialized), <b>constructors</b> (run to initialize an object at creation), <b>methods</b> (declare the class’s behavior) and <b>nested classes / interfaces</b>.</p>
+<aside class="callout tip"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Class naming &amp; saving rules</p><div class="prose-book">Begin class names with a <b>capital letter</b> (e.g. <code class="inl">Student</code>, <code class="inl">TennisBall</code>), prefer <b>nouns</b>, and avoid Java keywords, API class names and reserved words. A <b>public</b> class must live in a source file with the <b>same name</b> (<code class="inl">Student</code> → <code class="inl">Student.java</code>), and you can’t place <b>two or more public classes</b> in the same file.</div></aside>
+<h3 class="h-section" id="fields-and-methods">Fields and methods</h3>
+<p class="prose-book">A <b>field</b> is a variable defined in the body of a class, <b>outside any of the class’s methods</b>. Fields (also called class variables or instance variables) are available to <b>all methods</b> of the class. A <b>method</b> is a collection of statements grouped together to perform an operation, and a method <b>only runs when it is called</b>.</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">Employee.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Employee
+{
+    int id;              // field / data member / instance variable
+    String name;         // field
+
+    void display()       // method
+    {
+        System.out.println(id + " " + name);
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="java-access-modifiers">Java access modifiers</h3>
+<div class="table-block"><div class="tbl-scroll"><table><thead><tr><th scope="col">Modifier</th><th scope="col">Who can call / access</th><th scope="col">Keyword</th></tr></thead><tbody><tr><td><b>public</b></td><td>Any class</td><td><code class="inl">public</code></td></tr><tr><td><b>private</b></td><td>Only from <b>within the same class</b></td><td><code class="inl">private</code></td></tr><tr><td><b>protected</b></td><td>Classes in the <b>same package</b> or <b>subclasses</b></td><td><code class="inl">protected</code></td></tr><tr><td><b>default</b> (package-private)</td><td>Only classes in the <b>same package</b></td><td><i>none: just omit the modifier</i></td></tr></tbody></table></div></div>
+<aside class="callout warn"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Watch out</p><div class="prose-book">Default access is tricky because <b>there is no keyword for it</b>, you simply <b>omit</b> the access modifier. Examiners love asking “which modifier has no keyword?”</div></aside>
+<h3 class="h-section" id="creating-objects-declaration-instantiation-initialization">Creating objects: declaration, instantiation, initialization</h3>
+<p class="prose-book">Creating an object has three parts: <b>declaration</b> (a variable name is associated with an object type), <b>instantiation</b> (the <code class="inl">new</code> operator creates the object in memory and returns a reference to it), and <b>initialization</b> (the <code class="inl">new</code> operator is followed by a call to a <b>constructor</b>, which initializes the new object).</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">CreateObjects.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Employee
+{
+    int id;
+    String name;
+
+    public static void main(String args[])
+    {
+        Employee e;                     // 1. declaration
+        e = new Employee();             // 2. instantiation + 3. initialization
+
+        Employee emp = new Employee();  // all three in one statement
+
+        System.out.println(emp.id);     // accessing member through reference variable
+        System.out.println(emp.name);
+    }
+}</code></code></pre></div></figure>
+<p class="prose-book">Objects can be created <b>within the same class</b> (as above) or from a separate <b>driver class</b>, a class that contains <code class="inl">main</code> and uses other classes:</p>
+<figure class="code-block"><figcaption class="code-head"><span class="file">TestEmployee.java (driver class)</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class NewEmployee
+{
+    int id;
+    String name;
+}
+
+public class TestEmployee        // driver class, saved as TestEmployee.java
+{                               // (only ONE public class per file in practice)
+    public static void main(String args[])
+    {
+        NewEmployee emp = new NewEmployee();
+        System.out.println(emp.id);
+        System.out.println(emp.name);
+    }
+}</code></code></pre></div></figure>
+<h3 class="h-section" id="three-ways-to-initialize-an-object">Three ways to initialize an object</h3>
+<h4 class="h-subsection" id="1-by-reference-variable">1. by reference variable</h4>
+<figure class="code-block"><figcaption class="code-head"><span class="file">InitByReference.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>Employee emp = new Employee();
+emp.id   = 101;                       // storing data into the object
+emp.name = "Nimal";
+System.out.println("Employee id : " + emp.id + ", Employee name : " + emp.name);</code></code></pre></div></figure>
+<h4 class="h-subsection" id="2-by-method">2. by method</h4>
+<figure class="code-block"><figcaption class="code-head"><span class="file">InitByMethod.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Student
+{
+    String name;
+    int id;
+
+    public void insertRecord(String s, int i)
+    {
+        name = s;
+        id = i;
+    }
+    public void displayInformation()
+    {
+        System.out.println("Student name : " + name + ", Student id : " + id);
+    }
+}
+
+class TestStudent
+{
+    public static void main(String args[])
+    {
+        Student stu1 = new Student();
+        Student stu2 = new Student();
+        stu1.insertRecord(111, "Saman");
+        stu2.insertRecord(222, "Amal");
+        stu1.displayInformation();
+        stu2.displayInformation();
+    }
+}</code></code></pre></div></figure>
+<h4 class="h-subsection" id="3-by-constructor">3. by constructor</h4>
+<p class="prose-book">A <b>constructor</b> is a block of code similar to a method that is <b>called when a new instance of an object is created</b>, in fact, it’s the <code class="inl">new</code> keyword that calls the constructor. After the object is created, <b>you can’t call the constructor again</b>. It is a special method used to <b>initialize the object</b>.</p>
+<aside class="callout exam"><p class="callout-label"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Constructor rules: memorize</p><div class="prose-book">1. The constructor name <b>must be the same</b> as its class name. &nbsp;2. It must have <b>no explicit return type</b> (they implicitly return an object of their class). &nbsp;3. Every time an object is created with <code class="inl">new</code>, at least one constructor is called. &nbsp;4. If you don’t write any constructor, the <b>Java compiler creates a default constructor</b> for you. &nbsp;5. Two types: <b>default (no-arg)</b> and <b>parameterized</b>.</div></aside>
+<figure class="code-block"><figcaption class="code-head"><span class="file">DefaultConstructor.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Employee
+{
+    private String name;
+    private int age;
+    private char gender;
+
+    Employee()      // default (no-arg) constructor
+    {
+        System.out.println("Default constructor executed...");
+        System.out.println("Name : " + name + ", Age : " + age + ", Gender : " + gender);
+    }
+}</code></code></pre></div></figure>
+<figure class="code-block"><figcaption class="code-head"><span class="file">ParameterizedConstructor.java</span><span class="tag">Java</span></figcaption><div class="code-scroll"><pre><code><code>public class Employee
+{
+    private String name;
+    private int age;
+    private char gender;
+
+    Employee(String n, int a, char g)      // parameterized constructor
+    {
+        name = n;
+        age = a;
+        gender = g;
+        System.out.println("Parameterized constructor executed...");
+        System.out.println("Name : " + name + ", Age : " + age + ", Gender : " + gender);
+    }
+}</code></code></pre></div></figure>
+<p class="prose-book">The <b>default constructor initializes all instance variables to zero or null</b>, while a <b>parameterized constructor</b> accepts values through parameters and assigns them to the fields. Constructor overloading (multiple constructors with different parameter lists) is a common exam question.</p>
+<section class="example-block"><header class="example-head"><span class="worked">Worked</span><h4>Worked example: spot the bug (exam trap)</h4></header><div class="example-body prose-book"><p>The lecture set this as homework. Predict the output before revealing:</p>
+    <div class="cb">
+      <div class="cb-head"><span>Account.java</span><span class="lang">Java</span></div>
+      <pre class="code"><code>class Account
+{
+    int a, b;
+    public void setData(int a, int b)
+    {
+        a = a;          // ???
+        b = b;          // ???
+    }
+    public void showData()
+    {
+        System.out.println("Value of A = " + a);
+        System.out.println("Value of B = " + b);
+    }
+    public static void main(String[] args)
+    {
+        Account myAccount = new Account();
+        myAccount.setData(2, 3);
+        myAccount.showData();
+    }
+}</code></pre>
+    </div></div><details class="reveal"><summary><svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Show solution</summary><div class="reveal-body prose-book"><p>Output: <b>Value of A = 0 &nbsp;and&nbsp; Value of B = 0</b>.</p>
+      <p>Why? Inside <code class="inl">setData</code>, the <b>parameter names shadow the instance variables</b>. The statement <code class="inl">a = a;</code> assigns the parameter <code class="inl">a</code> to itself; the instance variable <code class="inl">a</code> is never touched and keeps its default value 0. The fix is the <code class="inl">this</code> keyword: <code class="inl">this.a = a; this.b = b;</code>: covered fully in Topic 3.</p></div></details></section>
+<div class="acc-block"><details><summary>Exercise set B: classes, objects &amp; constructors<svg class="ic chev ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="acc-body prose-book"><ol>
+        <li>List the five kinds of members that can appear in a class body.</li>
+        <li>Write the extended form of a class declaration (with package, imports, extends and implements).</li>
+        <li>A field vs a local variable, where is each declared?</li>
+        <li>Which access modifier would you use so that only classes in the same package and subclasses can access a method?</li>
+        <li>Name the three parts of creating an object and state which keyword performs instantiation.</li>
+        <li>State the two constructor rules and the two types of constructors.</li>
+        <li>Write a class <code class="inl">Book</code> with fields <code class="inl">title</code> and <code class="inl">price</code>, a default constructor that prints "Book created", and a parameterized constructor that initializes both fields.</li>
+      </ol>
+      <button class="reveal-btn">Show answers</button>
+      <div class="solution"><div class="sol-label">Answers</div>
+        <ol>
+          <li>Fields, initializers, constructors, methods, and other classes/interfaces (nested/inner).</li>
+          <li><code class="inl">[access] class Name extends Super implements Iface1, Iface2 { fields; initializers; constructors; methods; nested types }</code>: preceded by package declaration and import statements.</li>
+          <li>A field is declared in the class body outside any method (available to all methods); a local variable is declared inside a method and only lives there.</li>
+          <li><code class="inl">protected</code>.</li>
+          <li>Declaration (associate variable with type), instantiation (new allocates memory), initialization (constructor call follows new).</li>
+          <li>Same name as the class; no explicit return type. Types: default (no-arg) and parameterized.</li>
+          <li>
+<code class="inl">public class Book { String title; double price; Book(){ System.out.println("Book created"); } Book(String t, double p){ title=t; price=p; } }</code>
+          </li>
+        </ol>
+      </div></div></details></div>
+<div class="quiz-teaser"><div><span class="qt-title">Topic 2 Quiz: Classes &amp; Objects</span><span class="qt-count">Optional · 8 questions</span></div><button type="button" class="btn btn-primary btn-sm" data-open-quiz>Open quiz</button></div></div>
+    <nav class="pn-nav no-print" aria-label="Chapter navigation"><a class="pn-link" href="01-introduction-to-oop.html"><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span><span class="dir">Previous · 1</span><span class="ttl">Introduction to OOP</span></span></a><a class="pn-link next" href="03-this-static-and-memory.html"><span><span class="dir">Next · 3</span><span class="ttl">this, static &amp; memory</span></span><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+  </article>
+  <div class="min-w-0"><div class="toc-rail thin-scroll no-print" aria-label="On this page"><p class="toc-title">On this page</p><a class="lvl3" href="#the-six-oop-concepts">The six OOP concepts</a><a class="lvl3" href="#life-cycle-of-an-object">Life cycle of an object</a><a class="lvl3" href="#declaring-a-class">Declaring a class</a><a class="lvl3" href="#fields-and-methods">Fields and methods</a><a class="lvl3" href="#java-access-modifiers">Java access modifiers</a><a class="lvl3" href="#creating-objects-declaration-instantiation-initialization">Creating objects: declaration, instantiation, initialization</a><a class="lvl3" href="#three-ways-to-initialize-an-object">Three ways to initialize an object</a><a class="lvl4" href="#1-by-reference-variable">1. by reference variable</a><a class="lvl4" href="#2-by-method">2. by method</a><a class="lvl4" href="#3-by-constructor">3. by constructor</a></div></div>
+  </div>
+</main>
+</div>
+<button type="button" class="quiz-fab no-print" data-open-quiz><svg class="ic ic-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>Quiz · 8Q</button>
+<div class="scrim" data-quiz-scrim hidden></div><aside class="quiz-drawer" data-quiz-drawer aria-hidden="true" aria-label="Chapter quiz"><div class="qd-head"><h3>Topic 2 Quiz: Classes &amp; Objects</h3><button type="button" class="iconbtn" data-quiz-close aria-label="Close quiz"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="qd-body"><section class="quiz" aria-label="Topic 2 Quiz: Classes &amp; Objects" data-storage="notequiz:oop:02-classes-and-objects"><header class="quiz-head"><div><h3>Topic 2 Quiz: Classes &amp; Objects</h3><p class="q-count">8 questions</p></div><span class="score-badge" hidden></span></header><div class="quiz-q" data-question="0"><div class="prompt prose-book">1. Which is NOT a member of a class body?</div><div class="quiz-opts">['<label class="q-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2a&quot; value=&quot;0&quot;&gt;Fields</span></label>', '<label class="q-opt" data-q="0" data-o="1"><input type="radio" name="q0" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2a&quot; value=&quot;1&quot;&gt;Initializers</span></label>', '<label class="q-opt" data-q="0" data-o="2"><input type="radio" name="q0" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2a&quot; value=&quot;2&quot;&gt;Constructors</span></label>', '<label class="q-opt" data-q="0" data-o="3" data-answer="1"><input type="radio" name="q0" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2a&quot; value=&quot;3&quot;&gt;Packages</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Class body members: fields, initializers, constructors, methods, nested classes/interfaces. Packages are declared at the top of the file, not inside the class.</div></div></div><div class="quiz-q" data-question="1"><div class="prompt prose-book">2. A public class named Student must be saved in which file?</div><div class="quiz-opts">['<label class="q-opt" data-q="1" data-o="0" data-answer="1"><input type="radio" name="q1" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2b&quot; value=&quot;0&quot;&gt;Student.java</span></label>', '<label class="q-opt" data-q="1" data-o="1"><input type="radio" name="q1" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2b&quot; value=&quot;1&quot;&gt;student.class</span></label>', '<label class="q-opt" data-q="1" data-o="2"><input type="radio" name="q1" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2b&quot; value=&quot;2&quot;&gt;Any .java file</span></label>', '<label class="q-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2b&quot; value=&quot;3&quot;&gt;Main.java</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">A public class must be in a source file with the same name and the .java extension, and only one public class per file.</div></div></div><div class="quiz-q" data-question="2"><div class="prompt prose-book">3. The default (package-private) access modifier is written how?</div><div class="quiz-opts">['<label class="q-opt" data-q="2" data-o="0"><input type="radio" name="q2" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2c&quot; value=&quot;0&quot;&gt;default</span></label>', '<label class="q-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2c&quot; value=&quot;1&quot;&gt;package</span></label>', '<label class="q-opt" data-q="2" data-o="2" data-answer="1"><input type="radio" name="q2" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2c&quot; value=&quot;2&quot;&gt;By omitting the access modifier entirely</span></label>', '<label class="q-opt" data-q="2" data-o="3"><input type="radio" name="q2" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2c&quot; value=&quot;3&quot;&gt;local</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">There is no keyword for default access, you just leave the modifier out. That's what makes it tricky.</div></div></div><div class="quiz-q" data-question="3"><div class="prompt prose-book">4. A protected method can be called from…</div><div class="quiz-opts">['<label class="q-opt" data-q="3" data-o="0"><input type="radio" name="q3" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2d&quot; value=&quot;0&quot;&gt;Any class anywhere</span></label>', '<label class="q-opt" data-q="3" data-o="1" data-answer="1"><input type="radio" name="q3" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2d&quot; value=&quot;1&quot;&gt;Classes in the same package or subclasses</span></label>', '<label class="q-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2d&quot; value=&quot;2&quot;&gt;Only the same class</span></label>', '<label class="q-opt" data-q="3" data-o="3"><input type="radio" name="q3" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2d&quot; value=&quot;3&quot;&gt;Only static contexts</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">protected = same package + subclasses. private = same class only; public = anywhere.</div></div></div><div class="quiz-q" data-question="4"><div class="prompt prose-book">5. The new keyword does what?</div><div class="quiz-opts">['<label class="q-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2e&quot; value=&quot;0&quot;&gt;Only declares a reference variable</span></label>', '<label class="q-opt" data-q="4" data-o="1"><input type="radio" name="q4" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2e&quot; value=&quot;1&quot;&gt;Deletes an object from memory</span></label>', '<label class="q-opt" data-q="4" data-o="2" data-answer="1"><input type="radio" name="q4" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2e&quot; value=&quot;2&quot;&gt;Allocates memory for the object and calls a constructor</span></label>', '<label class="q-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2e&quot; value=&quot;3&quot;&gt;Loads the class from a .class file</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">new allocates memory, returns a reference to the new object, and is followed by a constructor call that initializes it.</div></div></div><div class="quiz-q" data-question="5"><div class="prompt prose-book">6. Which is NOT a way to initialize an object listed in the lecture?</div><div class="quiz-opts">['<label class="q-opt" data-q="5" data-o="0"><input type="radio" name="q5" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2f&quot; value=&quot;0&quot;&gt;By reference variable</span></label>', '<label class="q-opt" data-q="5" data-o="1"><input type="radio" name="q5" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2f&quot; value=&quot;1&quot;&gt;By method</span></label>', '<label class="q-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2f&quot; value=&quot;2&quot;&gt;By constructor</span></label>', '<label class="q-opt" data-q="5" data-o="3" data-answer="1"><input type="radio" name="q5" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2f&quot; value=&quot;3&quot;&gt;By inheritance</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">The three ways: reference variable, method, constructor.</div></div></div><div class="quiz-q" data-question="6"><div class="prompt prose-book">7. Which statement about constructors is FALSE?</div><div class="quiz-opts">['<label class="q-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2g&quot; value=&quot;0&quot;&gt;Its name must match the class name</span></label>', '<label class="q-opt" data-q="6" data-o="1" data-answer="1"><input type="radio" name="q6" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2g&quot; value=&quot;1&quot;&gt;You can call the constructor again anytime after the object is created</span></label>', '<label class="q-opt" data-q="6" data-o="2"><input type="radio" name="q6" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2g&quot; value=&quot;2&quot;&gt;It has no explicit return type</span></label>', '<label class="q-opt" data-q="6" data-o="3"><input type="radio" name="q6" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2g&quot; value=&quot;3&quot;&gt;The compiler provides a default constructor if you write none</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">After the object is created, the constructor cannot be called again, one constructor call per new.</div></div></div><div class="quiz-q" data-question="7"><div class="prompt prose-book">8. A default constructor initializes instance variables to…</div><div class="quiz-opts">['<label class="q-opt" data-q="7" data-o="0" data-answer="1"><input type="radio" name="q7" value="0"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2h&quot; value=&quot;0&quot;&gt;Zero or null</span></label>', '<label class="q-opt" data-q="7" data-o="1"><input type="radio" name="q7" value="1"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2h&quot; value=&quot;1&quot;&gt;Random values</span></label>', '<label class="q-opt" data-q="7" data-o="2"><input type="radio" name="q7" value="2"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2h&quot; value=&quot;2&quot;&gt;One or empty string</span></label>', '<label class="q-opt" data-q="7" data-o="3"><input type="radio" name="q7" value="3"><span class="opt-text">&lt;input type=&quot;radio&quot; name=&quot;q2h&quot; value=&quot;3&quot;&gt;Garbage values from memory</span></label>']</div><div class="q-why" hidden><span class="why-label">Why</span><div class="why-body prose-book">Default constructor takes no parameters and initializes all instance variables to zero or null.</div></div></div><footer class="quiz-foot"><button type="button" class="btn btn-ghost quiz-reset" disabled>Reset</button><button type="button" class="btn btn-primary quiz-check">Check answers</button></footer></section></div></aside>
+
+<nav class="bottomnav no-print" aria-label="Primary"><a href="../../index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a><a href="../../index.html#books" aria-current="page"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Books</span></a><a href="../../quiz/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quizzes</span></a><a href="../../flashcards/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="12" x="14" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2"/></svg><span>Cards</span></a><a href="../../tools/index.html"><svg class="ic ic-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Tools</span></a></nav>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
