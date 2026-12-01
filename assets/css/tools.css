@@ -1,5 +1,5 @@
 /* Study Hub 2027 — tool styles (birthday, calculator, elections) */
-.bd-studio{display:grid;gap:1.5rem}
+.bd-studio{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
 @media (min-width:1000px){.bd-studio{grid-template-columns:360px minmax(0,1fr)}}
 .bd-form{display:flex;flex-direction:column;gap:.8rem;padding:1.1rem}
 .bd-field{display:flex;flex-direction:column;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--ink-muted)}
@@ -7,8 +7,9 @@
 .bd-tpls{display:flex;gap:.6rem;flex-wrap:wrap}
 .bd-tpl{width:74px;height:74px;border-radius:12px;border:3px solid transparent;cursor:pointer}
 .bd-tpl.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.bd-preview .bd-scale{display:flex;justify-content:center}
-.bd-post{position:relative;width:1080px;height:1350px;font-family:Poppins,system-ui,sans-serif;overflow:hidden;border-radius:4px;transform-origin:top left;box-shadow:var(--shadow-pop)}
+.bd-preview{min-width:0;overflow:hidden}
+.bd-preview .bd-scale{position:relative;width:100%;min-width:0;overflow:hidden}
+.bd-post{position:absolute;top:0;left:0;width:1080px;height:1350px;font-family:Poppins,system-ui,sans-serif;overflow:hidden;border-radius:4px;transform-origin:top left;box-shadow:var(--shadow-pop)}
 .bd-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 65%,rgba(0,0,0,.85) 100%);z-index:1}
 .bd-hb{position:absolute;top:40px;left:50%;transform:translateX(-50%);width:820px;z-index:5;filter:drop-shadow(0 4px 32px rgba(0,0,0,.6))}
 .bd-photo{position:absolute;top:320px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:40px;z-index:10}

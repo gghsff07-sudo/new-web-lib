@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }
   function btn(l, c) { var b = el("button", c || "btn btn-ghost btn-sm", l); b.type = "button"; return b; }
 
@@ -110,6 +111,14 @@
         (state.batch ? '<div class="bd-foot"><p class="bd-batch" style="color:' + t.accent + '">── ' + esc(state.batch) + " ──</p><p class='bd-fac'>" + esc(state.faculty) + "</p><p class='bd-uni'>" + esc(state.university) + "</p></div>" : "");
     }
     render();
+    function fit() {
+      var w = scaleWrap.clientWidth || 360;
+      var sc = w / 1080;
+      post.style.transform = "scale(" + sc + ")";
+      scaleWrap.style.height = Math.round(1350 * sc) + "px";
+    }
+    fit();
+    window.addEventListener("resize", fit);
 
     dl.addEventListener("click", function () {
       var cv = document.createElement("canvas");

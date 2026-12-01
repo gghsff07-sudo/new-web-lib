@@ -271,11 +271,17 @@
     try { data = JSON.parse(tag.textContent); } catch (e) { return; }
     (data.econ || []).forEach(function (spec, i) {
       var el = $('[data-econ="' + i + '"]');
-      if (el && window.EconChart) window.EconChart.mount(el, spec);
+      if (el && !el.getAttribute("data-mounted") && window.EconChart) {
+        el.setAttribute("data-mounted", "1");
+        try { window.EconChart.mount(el, spec); } catch (e) { el.innerHTML = "chart error: " + e.message; }
+      }
     });
     (data.trees || []).forEach(function (t, i) {
       var el = $('[data-tree="' + i + '"]');
-      if (el && window.TreeDiagram) window.TreeDiagram.mount(el, t);
+      if (el && !el.getAttribute("data-mounted") && window.TreeDiagram) {
+        el.setAttribute("data-mounted", "1");
+        try { window.TreeDiagram.mount(el, t); } catch (e) { el.innerHTML = "tree error: " + e.message; }
+      }
     });
   }
 
@@ -419,6 +425,7 @@
     wireArchiveTabs();
     document.addEventListener("sh:progress", refreshProgressUI);
     refreshProgressUI();
+    window.addEventListener("load", wireMounts);
 
     $$("[data-mark-complete]").forEach(function (btn) {
       btn.addEventListener("click", function () {
